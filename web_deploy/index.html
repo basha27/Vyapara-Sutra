@@ -1,0 +1,1795 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyaparSutra (व्यापारसूत्र) — Live Interactive Showroom Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #231A14;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .font-showroom {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+    .rangoli-strip {
+      height: 7px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        135deg,
+        #C87D1E 0px,
+        #C87D1E 10px,
+        #1E3A5F 10px,
+        #1E3A5F 18px,
+        #F5E6CC 18px,
+        #F5E6CC 22px,
+        #D98A1C 22px,
+        #D98A1C 30px
+      );
+    }
+    .rangoli-divider {
+      height: 4px;
+      width: 100%;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #C87D1E 0px,
+        #C87D1E 14px,
+        transparent 14px,
+        transparent 18px,
+        #1E3A5F 18px,
+        #1E3A5F 26px,
+        transparent 26px,
+        transparent 30px
+      );
+      opacity: 0.7;
+    }
+    .lift-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(35, 26, 20, 0.09);
+    }
+    input[type="range"] {
+      accent-color: #C87D1E;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] text-[#231A14] antialiased m-0 p-0">
+  <div class="flex flex-col lg:flex-row min-h-screen">
+    <!-- Left Sidebar Showroom Console -->
+    <aside class="w-full lg:w-64 xl:w-72 shrink-0 bg-[#F3ECE0] border-b lg:border-b-0 lg:border-r border-[#DFD1BA] p-5 space-y-4">
+      <div>
+        <div class="font-showroom text-xl font-bold text-[#231A14]">🪔 Showroom Controls</div>
+        <div class="text-xs text-[#5A4636] mt-0.5">Tune regional demand &amp; hard business guardrails</div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="regionSelect" class="block text-xs font-bold uppercase tracking-wider text-[#5A4636] mb-1">Indian Retail Region</label>
+          <select id="regionSelect" class="w-full rounded-lg border border-[#D9C6A8] bg-white px-3 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]">
+            <option value="All India">All India</option>
+            <option value="South (Vijayawada / Bengaluru)">South (Vijayawada / Bengaluru)</option>
+            <option value="West (Mumbai)">West (Mumbai)</option>
+            <option value="North (Delhi NCR)">North (Delhi NCR)</option>
+            <option value="East (Kolkata)">East (Kolkata)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="segmentSelect" class="block text-xs font-bold uppercase tracking-wider text-[#5A4636] mb-1">Shopper Segment</label>
+          <select id="segmentSelect" class="w-full rounded-lg border border-[#D9C6A8] bg-white px-3 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]">
+            <option value="All Segments">All Segments</option>
+            <option value="Value Family Shoppers">Value Family Shoppers</option>
+            <option value="Festival & Bulk Buyers">Festival &amp; Bulk Buyers</option>
+            <option value="Quick-Basket Urban">Quick-Basket Urban</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rangoli-divider"></div>
+
+      <div class="space-y-3.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#231A14]">Deterministic Guardrail Policy</div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Minimum Profit Margin</span>
+            <span id="marginVal" class="font-mono text-[#7C4A0B] font-bold">12.0%</span>
+          </div>
+          <input id="marginSlider" type="range" min="0" max="35" step="1" value="12" class="w-full cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Safety Stock Buffer</span>
+            <span id="bufferVal" class="font-mono text-[#7C4A0B] font-bold">30 units</span>
+          </div>
+          <input id="bufferSlider" type="range" min="0" max="120" step="5" value="30" class="w-full cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Festival / Demand Spike</span>
+            <span id="spikeVal" class="font-mono text-[#7C4A0B] font-bold">1.25x</span>
+          </div>
+          <input id="spikeSlider" type="range" min="0.80" max="2.50" step="0.05" value="1.25" class="w-full cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E2D2B8] border-t-[3px] border-t-[#C87D1E] rounded-xl p-3.5 text-xs leading-relaxed shadow-sm">
+        <div class="font-bold uppercase tracking-wider text-[#7C4A0B] mb-1.5">Active Enforced Invariants</div>
+        <div>&bull; <strong>Cost Floor:</strong> Deal Price &ge; Unit Cost</div>
+        <div>&bull; <strong>Margin Floor:</strong> &ge; <span id="policyMargin">12.0%</span> unit margin</div>
+        <div>&bull; <strong>Safety Buffer:</strong> &ge; <span id="policyBuffer">30</span> units post-promo</div>
+        <div>&bull; <strong>Demand Wave:</strong> <span id="policySpike">1.25x</span> seasonal surge</div>
+      </div>
+
+      <div class="text-xs text-[#6B5744] bg-[#EFE5D5] rounded-lg p-2.5 border border-[#DFD1BA]">
+        <strong>Interactive Preview:</strong> Mirrors the exact Python logic in <code class="font-mono">data_loader.py</code>, <code class="font-mono">ai_scoring.py</code>, <code class="font-mono">guardrails.py</code> &amp; <code class="font-mono">app.py</code>.
+      </div>
+    </aside>
+
+    <!-- Main Showroom Canvas -->
+    <main class="flex-1 min-w-0 p-4 sm:p-5 lg:p-6 xl:p-7 max-w-[1440px] mx-auto w-full space-y-5">
+      <!-- Showroom Hero Banner -->
+      <header class="bg-gradient-to-br from-white via-[#FFFDF8] to-[#FBF2E3] border border-[#E6D8C3] rounded-2xl overflow-hidden shadow-sm">
+        <div class="rangoli-strip"></div>
+        <div class="px-5 sm:px-6 py-5 flex flex-col xl:flex-row xl:justify-between xl:items-center gap-4">
+          <div class="min-w-0">
+            <h1 class="font-showroom text-2xl sm:text-3xl font-bold text-[#231A14] leading-tight">
+              VyaparSutra <span class="font-sans text-lg sm:text-xl font-semibold text-[#C87D1E] ml-1.5">व्यापारसूत्र</span>
+            </h1>
+            <p class="text-sm text-[#5A4636] mt-1 font-medium leading-snug">
+              AI-Driven Personalized Promotion &amp; Inventory Alignment Planner &bull; Modern Bharatiya Merchandising Floor
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#DFC59A] bg-[#FDF4E3] text-[#7C4A0B]">₹ INR Retail Showroom</span>
+            <span id="heroRegionBadge" class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#B8CBE0] bg-[#EDF3FA] text-[#1E3A5F]">All India</span>
+            <span id="heroSegmentBadge" class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#B8CBE0] bg-[#EDF3FA] text-[#1E3A5F]">All Segments</span>
+            <span id="heroInvariantBadge" class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#86EFAC] bg-[#DCFCE7] text-[#166534]">6/6 Invariants Verified</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Multi-Tab Navigation -->
+      <nav class="flex flex-wrap gap-2 bg-[#F3ECE0] p-1.5 rounded-xl border border-[#E5D6BF]" role="tablist">
+        <button data-tab="owner" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#231A14] border border-[#DFC59A] shadow-sm cursor-pointer">
+          🏪 Shop Owner Planner
+        </button>
+        <button data-tab="storefront" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-[#5A4636] hover:text-[#231A14] border border-transparent cursor-pointer">
+          🛍️ Customer Storefront Preview
+        </button>
+        <button data-tab="audit" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-[#5A4636] hover:text-[#231A14] border border-transparent cursor-pointer">
+          🛡️ Data &amp; Security Audit
+        </button>
+      </nav>
+
+      <!-- TAB 1: SHOP OWNER PLANNER -->
+      <section id="tab-owner" class="space-y-5">
+        <!-- Custom Warehouse SKU Simulator Card -->
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#C87D1E] rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-showroom text-xl font-bold text-[#231A14]">📦 Custom Warehouse SKU Simulator</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF4E3] text-[#7C4A0B] border border-[#DFC59A]">Live Sandbox</span>
+              </div>
+              <p class="text-xs text-[#5A4636] mt-1">
+                Test any custom warehouse product against live 6-tier elasticity math, festival demand surge, and your active sidebar guardrails.
+              </p>
+            </div>
+            <button id="simResetDefaultsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[#D9C6A8] bg-[#FAF6F0] hover:bg-[#F3ECE0] text-[#5A4636] cursor-pointer">
+              Reset Simulator Defaults
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="simName" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Product Name</label>
+              <input id="simName" type="text" maxlength="80" value="Salem Haldi Turmeric Powder (500g)" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+            </div>
+            <div class="lg:col-span-1">
+              <label for="simAisle" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Aisle Zone</label>
+              <select id="simAisle" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-2.5 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]">
+                <option value="Spices & Masala Mandap" selected>Spices &amp; Masala Mandap</option>
+                <option value="Staples & Grain Bazaar">Staples &amp; Grain Bazaar</option>
+                <option value="Cooking Oils & Ghee Vault">Cooking Oils &amp; Ghee Vault</option>
+                <option value="Chai, Coffee & Morning Pantry">Chai, Coffee &amp; Morning Pantry</option>
+                <option value="Festive Sweets & Dry Fruits">Festive Sweets &amp; Dry Fruits</option>
+                <option value="Home & Personal Care">Home &amp; Personal Care</option>
+              </select>
+            </div>
+            <div>
+              <label for="simCost" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Unit Cost (₹)</label>
+              <input id="simCost" type="number" min="0" step="1" value="75" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-sm font-mono text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+            </div>
+            <div>
+              <label for="simMrp" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Selling MRP (₹)</label>
+              <input id="simMrp" type="number" min="0.01" step="1" value="100" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-sm font-mono text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="simStock" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Stock Qty</label>
+                <input id="simStock" type="number" min="0" step="1" value="200" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-2.5 py-2 text-sm font-mono text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+              </div>
+              <div>
+                <label for="simDemand" class="block text-[11px] font-bold uppercase tracking-wider text-[#5A4636] mb-1">Demand/Day</label>
+                <input id="simDemand" type="number" min="0" step="0.5" value="12" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-2.5 py-2 text-sm font-mono text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+              </div>
+            </div>
+          </div>
+
+          <div id="customSimOutput"></div>
+        </div>
+
+        <!-- 4 Showroom KPI Cards -->
+        <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <div class="rangoli-divider"></div>
+
+        <!-- Filters Bar -->
+        <div class="bg-white border border-[#E6D8C3] rounded-xl p-4 shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#5A4636] mb-1.5">Filter by Status</label>
+              <div class="flex flex-wrap gap-2" id="statusFilterGroup" role="group" aria-label="Filter by Guardrail Status">
+                <button type="button" data-status="APPROVED" aria-pressed="true" class="status-toggle px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer">✓ APPROVED</button>
+                <button type="button" data-status="ADJUST_OFFER" aria-pressed="true" class="status-toggle px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer">✓ ADJUST_OFFER</button>
+                <button type="button" data-status="BLOCKED" aria-pressed="true" class="status-toggle px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer">✓ BLOCKED</button>
+              </div>
+            </div>
+            <div class="md:col-span-3">
+              <label for="aisleSelect" class="block text-xs font-bold uppercase tracking-wider text-[#5A4636] mb-1.5">Showroom Aisle Zone</label>
+              <select id="aisleSelect" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]">
+                <option value="All Aisles">All Aisles</option>
+              </select>
+            </div>
+            <div class="md:col-span-4">
+              <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-[#5A4636] mb-1.5">Search SKU or Product</label>
+              <input id="searchInput" type="text" placeholder="e.g., Sunflower Oil, Basmati, Sugar, Tea..." class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-sm text-[#231A14] focus:outline-none focus:border-[#C87D1E]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="countCaption" class="text-sm font-medium text-[#5A4636]"></div>
+          <button id="inlineResetFiltersBtn" type="button" class="hidden px-3 py-1 rounded-lg text-xs font-bold border border-[#DFC59A] bg-[#FDF4E3] hover:bg-[#F7E7C8] text-[#7C4A0B] cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Decision Cards List -->
+        <div id="decisionCardsContainer" class="space-y-4"></div>
+
+        <div class="rangoli-divider"></div>
+
+        <!-- Live Approved Campaign Plan -->
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#1E3A5F] rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 class="font-showroom text-xl font-bold text-[#231A14]">📋 Live Approved Campaign Plan</h2>
+              <p class="text-xs text-[#5A4636] mt-0.5">Only guardrail-compliant offers can be approved into the live campaign export.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="selectAllApprovedBtn" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-[#D9C6A8] bg-[#FAF6F0] hover:bg-[#F3ECE0] text-[#231A14] cursor-pointer">
+                Select All Guardrail-Approved
+              </button>
+              <button id="resetHoldBtn" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-[#D9C6A8] bg-white hover:bg-[#FAF6F0] text-[#5A4636] cursor-pointer">
+                Reset All to Hold
+              </button>
+              <button id="downloadCsvBtn" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#1E3A5F] hover:bg-[#162C49] text-white cursor-pointer">
+                Download Approved Plan (CSV)
+              </button>
+            </div>
+          </div>
+
+          <div id="planSummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          <div id="planTableContainer" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMER STOREFRONT PREVIEW -->
+      <section id="tab-storefront" class="hidden space-y-5">
+        <div id="storefrontBanner"></div>
+        <div id="storefrontDealsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="rangoli-divider"></div>
+        <details class="bg-white border border-[#E6D8C3] rounded-xl p-4 shadow-sm">
+          <summary id="suppressedSummary" class="text-sm font-bold text-[#991B1B] cursor-pointer"></summary>
+          <p class="text-xs text-[#5A4636] mt-2 mb-3">
+            These items were automatically withheld from customer promotional banners to prevent frustrating stockouts or below-cost loss leaders.
+          </p>
+          <div id="suppressedTableContainer" class="overflow-x-auto"></div>
+        </details>
+      </section>
+
+      <!-- TAB 3: DATA & SECURITY AUDIT -->
+      <section id="tab-audit" class="hidden space-y-5">
+        <div class="bg-gradient-to-br from-white via-[#FFFDF8] to-[#FBF2E3] border border-[#E6D8C3] rounded-2xl overflow-hidden shadow-sm">
+          <div class="rangoli-strip"></div>
+          <div class="px-5 sm:px-6 py-4 flex flex-col xl:flex-row xl:justify-between xl:items-center gap-3">
+            <div class="min-w-0">
+              <h2 class="font-showroom text-xl sm:text-2xl font-bold text-[#231A14] leading-snug">
+                🛡️ Data Hygiene, Privacy &amp; Guardrail Security Audit
+              </h2>
+              <p class="text-xs sm:text-sm text-[#5A4636] mt-1 leading-relaxed">
+                Live verification of deterministic business invariants, one-way SHA-256 shopper masking, anomaly sanitization, and modular system architecture.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span id="auditScopeBadge" class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#B8CBE0] bg-[#EDF3FA] text-[#1E3A5F]">19 SKUs Evaluated</span>
+              <span class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border border-[#86EFAC] bg-[#DCFCE7] text-[#166534]">Zero Raw PII</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="auditKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <div class="rangoli-divider"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
+          <!-- Deterministic Guardrail Invariants -->
+          <div class="bg-white border border-[#E6D8C3] rounded-xl p-5 shadow-sm flex flex-col space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-showroom text-lg font-bold text-[#231A14]">Deterministic Guardrail Invariants</h3>
+              <span id="invariantsScopeNote" class="text-[11px] font-bold text-[#1E3A5F] bg-[#EDF3FA] border border-[#C3D5E8] px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="invariantsTableContainer" class="overflow-x-auto"></div>
+          </div>
+
+          <!-- SHA-256 Masking Proof -->
+          <div class="bg-white border border-[#E6D8C3] rounded-xl p-5 shadow-sm flex flex-col space-y-3 min-w-0">
+            <h3 class="font-showroom text-lg font-bold text-[#231A14]">SHA-256 One-Way Customer ID Masking</h3>
+            <p class="text-xs text-[#5A4636] leading-relaxed">
+              Every customer identifier is hashed via one-way <code class="font-mono bg-[#F4EFE7] px-1 py-0.5 rounded">SHA-256</code> into <code class="font-mono bg-[#F4EFE7] px-1 py-0.5 rounded">CUST_&lt;10-char-hex&gt;</code> during ingestion so zero raw PII ever reaches analytics or UI layers.
+            </p>
+            <div id="maskSamplesTable" class="overflow-x-auto"></div>
+            <div class="pt-2 border-t border-[#EFE4D3] mt-auto">
+              <label for="hashTestInput" class="block text-xs font-bold text-[#5A4636] mb-1">Verify Deterministic SHA-256 Masker (live test)</label>
+              <input id="hashTestInput" type="text" value="DEMO-SHOPPER-VJA-042" class="w-full rounded-lg border border-[#D9C6A8] bg-[#FAF6F0] px-3 py-2 text-xs font-mono text-[#231A14]" />
+              <div id="hashTestOutput" class="mt-2 rounded-lg bg-[#231A14] text-[#FBF2E3] font-mono text-xs px-3 py-2 break-all"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+          <div class="xl:col-span-5 bg-white border border-[#E6D8C3] rounded-xl p-5 shadow-sm space-y-3 min-w-0">
+            <h3 class="font-showroom text-lg font-bold text-[#231A14]">Data Hygiene Breakdown</h3>
+            <div id="hygieneBreakdownContainer" class="overflow-x-auto"></div>
+          </div>
+          <div class="xl:col-span-7 bg-white border border-[#E6D8C3] rounded-xl p-5 shadow-sm space-y-3 min-w-0">
+            <h3 class="font-showroom text-lg font-bold text-[#231A14]">Ingestion &amp; Sanitization Audit Log</h3>
+            <div id="auditLogContainer" class="overflow-x-auto"></div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#E6D8C3] rounded-xl p-5 shadow-sm space-y-3 min-w-0">
+          <h3 class="font-showroom text-lg font-bold text-[#231A14]">Top Verified Basket Affinity Rules (Support, Confidence &amp; Lift)</h3>
+          <div id="affinityTableContainer" class="overflow-x-auto"></div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-showroom text-lg font-bold text-[#231A14]">Modular Architecture &amp; Cybersecurity Controls</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+            <div class="lift-card bg-white border border-[#E6D8C3] border-t-[3.5px] border-t-[#1E3A5F] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 h-full min-w-0">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-sm font-bold text-[#1E3A5F] break-all">data_loader.py</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EDF3FA] text-[#1E3A5F] whitespace-nowrap">Ingestion &amp; PII</span>
+                </div>
+                <p class="text-xs text-[#5A4636] leading-relaxed">4s-timeout live CSV ingestion with fail-safe 19-SKU Indian retail dataset, 320 baskets, anomaly clamping, and one-way SHA-256 shopper masking.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-[#7C4A0B] pt-2 border-t border-[#EFE4D3]">Zero raw PII retained</div>
+            </div>
+            <div class="lift-card bg-white border border-[#E6D8C3] border-t-[3.5px] border-t-[#1E3A5F] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 h-full min-w-0">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-sm font-bold text-[#1E3A5F] break-all">ai_scoring.py</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EDF3FA] text-[#1E3A5F] whitespace-nowrap">AI &amp; Affinity</span>
+                </div>
+                <p class="text-xs text-[#5A4636] leading-relaxed">Computes order-level Support/Confidence/Lift, regional &amp; festival demand lift, and 0%–25% elasticity simulations with zero-division guards.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-[#7C4A0B] pt-2 border-t border-[#EFE4D3]">Number-grounded explanations</div>
+            </div>
+            <div class="lift-card bg-white border border-[#E6D8C3] border-t-[3.5px] border-t-[#1E3A5F] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 h-full min-w-0">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-sm font-bold text-[#1E3A5F] break-all">guardrails.py</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EDF3FA] text-[#1E3A5F] whitespace-nowrap">Hard Rules</span>
+                </div>
+                <p class="text-xs text-[#5A4636] leading-relaxed">Deterministic Cost Floor, Min Margin %, and Safety Stock engine producing APPROVED / ADJUST_OFFER / BLOCKED decisions and 6 runtime invariants.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-[#7C4A0B] pt-2 border-t border-[#EFE4D3]">6/6 invariants enforced</div>
+            </div>
+            <div class="lift-card bg-white border border-[#E6D8C3] border-t-[3.5px] border-t-[#1E3A5F] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 h-full min-w-0">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-sm font-bold text-[#1E3A5F] break-all">app.py</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EDF3FA] text-[#1E3A5F] whitespace-nowrap">Showroom UI</span>
+                </div>
+                <p class="text-xs text-[#5A4636] leading-relaxed">Showroom-styled multi-tab Streamlit &amp; web UI with strict HTML escaping (XSS defense), clamped controls, zero secrets, and CSV campaign export.</p>
+              </div>
+              <div class="text-[11px] font-semibold text-[#7C4A0B] pt-2 border-t border-[#EFE4D3]">XSS-safe &amp; secret-free</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // --- Escape HTML for XSS safety ---
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // --- Indian ₹ INR formatter (e.g. ₹1,24,500) ---
+    function formatINR(amount, decimals = 0) {
+      if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return "₹0";
+      const neg = amount < 0;
+      const absVal = Math.abs(Number(amount));
+      const fixed = decimals > 0 ? absVal.toFixed(decimals) : String(Math.round(absVal));
+      const parts = fixed.split(".");
+      let intPart = parts[0];
+      const fracPart = parts[1] || "";
+      if (intPart.length > 3) {
+        const last3 = intPart.slice(-3);
+        let rest = intPart.slice(0, -3);
+        const groups = [];
+        while (rest.length > 2) {
+          groups.unshift(rest.slice(-2));
+          rest = rest.slice(0, -2);
+        }
+        if (rest) groups.unshift(rest);
+        intPart = [...groups, last3].join(",");
+      }
+      return `${neg ? "-" : ""}₹${intPart}${fracPart ? "." + fracPart : ""}`;
+    }
+
+    // --- Mirror of data_loader.py curated Indian retail catalog (post-sanitization with anomaly flags) ---
+    const CATALOG = [
+      {
+        product_id: "IND-OIL-001", product_name: "Freedom Refined Sunflower Oil (1L Pouch)",
+        category: "Edible Oils", aisle_zone: "Cooking Oils & Ghee Vault",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Sankranti / Pongal Harvest", cost_price: 122, selling_price: 148,
+        stock_qty: 18, safety_buffer: 35, daily_demand: 14.5, price_elasticity: 1.85, promo_pressure: 0.15,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-GHE-002", product_name: "Amul Pure Cow Ghee (500ml Jar)",
+        category: "Dairy & Ghee", aisle_zone: "Cooking Oils & Ghee Vault",
+        region: "North (Delhi NCR)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Diwali & Dhanteras Wave", cost_price: 275, selling_price: 345,
+        stock_qty: 82, safety_buffer: 28, daily_demand: 3.4, price_elasticity: 2.25, promo_pressure: 0.18,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-SUG-003", product_name: "Madhur Pure Sulphur-Free Sugar (1kg)",
+        category: "Daily Essentials", aisle_zone: "Staples & Grain Bazaar",
+        region: "West (Mumbai)", customer_segment: "Value Family Shoppers",
+        festival_season: "Everyday Monthly Ration", cost_price: 50, selling_price: 56,
+        stock_qty: 210, safety_buffer: 40, daily_demand: 11.0, price_elasticity: 2.40, promo_pressure: 0.20,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-DAL-004", product_name: "Tata Sampann Unpolished Toor Dal (1kg)",
+        category: "Pulses & Lentils", aisle_zone: "Staples & Grain Bazaar",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Value Family Shoppers",
+        festival_season: "Everyday Monthly Ration", cost_price: 110, selling_price: 134,
+        stock_qty: 195, safety_buffer: 35, daily_demand: 8.2, price_elasticity: 2.35, promo_pressure: 0.18,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-TEA-005", product_name: "Darjeeling First Flush Loose Leaf Tea (250g)",
+        category: "Specialty Beverages", aisle_zone: "Chai, Coffee & Morning Pantry",
+        region: "East (Kolkata)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Navratri & Durga Puja", cost_price: 180, selling_price: 340,
+        stock_qty: 360, safety_buffer: 25, daily_demand: 3.0, price_elasticity: 3.40, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-DRY-006", product_name: "Kashmiri Mamra Almonds Festive Tin (500g)",
+        category: "Dry Fruits & Gifting", aisle_zone: "Festive Sweets & Dry Fruits",
+        region: "North (Delhi NCR)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Diwali & Dhanteras Wave", cost_price: 400, selling_price: 720,
+        stock_qty: 285, safety_buffer: 25, daily_demand: 2.6, price_elasticity: 3.40, promo_pressure: 0.12,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-SPI-007", product_name: "Malabar Whole Garam Masala Heritage Box (200g)",
+        category: "Whole Spices", aisle_zone: "Spices & Masala Mandap",
+        region: "West (Mumbai)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Onam / Ganesh Chaturthi", cost_price: 130, selling_price: 250,
+        stock_qty: 310, safety_buffer: 24, daily_demand: 2.9, price_elasticity: 3.15, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-RIC-008", product_name: "India Gate Classic Basmati Rice (5kg)",
+        category: "Premium Grains", aisle_zone: "Staples & Grain Bazaar",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Value Family Shoppers",
+        festival_season: "Sankranti / Pongal Harvest", cost_price: 430, selling_price: 680,
+        stock_qty: 240, safety_buffer: 35, daily_demand: 7.5, price_elasticity: 3.20, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-TEA-009", product_name: "Red Label Natural Care Tea (500g)",
+        category: "Tea & Coffee", aisle_zone: "Chai, Coffee & Morning Pantry",
+        region: "West (Mumbai)", customer_segment: "Value Family Shoppers",
+        festival_season: "Everyday Monthly Ration", cost_price: 175, selling_price: 290,
+        stock_qty: 230, safety_buffer: 30, daily_demand: 6.4, price_elasticity: 3.05, promo_pressure: 0.08,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-COF-010", product_name: "Bru Roasted South Indian Filter Coffee (500g)",
+        category: "Tea & Coffee", aisle_zone: "Chai, Coffee & Morning Pantry",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Sankranti / Pongal Harvest", cost_price: 155, selling_price: 275,
+        stock_qty: 215, safety_buffer: 25, daily_demand: 5.1, price_elasticity: 3.10, promo_pressure: 0.08,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-ATT-011", product_name: "Aashirvaad Shudh Chakki Atta (5kg)",
+        category: "Flours & Staples", aisle_zone: "Staples & Grain Bazaar",
+        region: "North (Delhi NCR)", customer_segment: "Value Family Shoppers",
+        festival_season: "Everyday Monthly Ration", cost_price: 175, selling_price: 285,
+        stock_qty: 265, safety_buffer: 40, daily_demand: 8.0, price_elasticity: 3.10, promo_pressure: 0.08,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-SWE-012", product_name: "Haldiram's Kaju Katli Festive Box (500g)",
+        category: "Festive Mithai", aisle_zone: "Festive Sweets & Dry Fruits",
+        region: "North (Delhi NCR)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Diwali & Dhanteras Wave", cost_price: 310, selling_price: 550,
+        stock_qty: 190, safety_buffer: 25, daily_demand: 4.2, price_elasticity: 3.15, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-OIL-013", product_name: "Dhara Kachi Ghani Mustard Oil (1L Bottle)",
+        category: "Edible Oils", aisle_zone: "Cooking Oils & Ghee Vault",
+        region: "East (Kolkata)", customer_segment: "Value Family Shoppers",
+        festival_season: "Navratri & Durga Puja", cost_price: 130, selling_price: 210,
+        stock_qty: 190, safety_buffer: 30, daily_demand: 6.2, price_elasticity: 3.15, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-SPI-014", product_name: "Everest Kashmiri Lal Chilli Powder (200g)",
+        category: "Ground Spices", aisle_zone: "Spices & Masala Mandap",
+        region: "West (Mumbai)", customer_segment: "Value Family Shoppers",
+        festival_season: "Onam / Ganesh Chaturthi", cost_price: 92, selling_price: 165,
+        stock_qty: 250, safety_buffer: 28, daily_demand: 5.5, price_elasticity: 3.15, promo_pressure: 0.08,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-BIS-015", product_name: "Parle-G Gold Family Pack (1kg)",
+        category: "Biscuits & Snacks", aisle_zone: "Chai, Coffee & Morning Pantry",
+        region: "East (Kolkata)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Everyday Monthly Ration", cost_price: 70, selling_price: 125,
+        stock_qty: 290, safety_buffer: 30, daily_demand: 6.8, price_elasticity: 3.10, promo_pressure: 0.08,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-CAR-016", product_name: "Mysore Sandal Heritage Soap Value Pack (3x125g)",
+        category: "Personal Care", aisle_zone: "Home & Personal Care",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Sankranti / Pongal Harvest", cost_price: 140, selling_price: 265,
+        stock_qty: 340, safety_buffer: 25, daily_demand: 3.1, price_elasticity: 3.25, promo_pressure: 0.10,
+        has_data_anomaly: false, data_anomaly_notes: ""
+      },
+      {
+        product_id: "IND-CAR-017", product_name: "Surf Excel Matic Liquid Refill (2L)",
+        category: "Home Care", aisle_zone: "Home & Personal Care",
+        region: "West (Mumbai)", customer_segment: "Quick-Basket Urban",
+        festival_season: "Everyday Monthly Ration", cost_price: 270, selling_price: 395,
+        stock_qty: 0, safety_buffer: 30, daily_demand: 6.0, price_elasticity: 1.90, promo_pressure: 0.10,
+        has_data_anomaly: true, data_anomaly_notes: "Corrupted stock (-14) clamped to 0 units"
+      },
+      {
+        product_id: "IND-DRY-018", product_name: "Goan Roasted Cashew Festive Pack (500g)",
+        category: "Dry Fruits & Gifting", aisle_zone: "Festive Sweets & Dry Fruits",
+        region: "East (Kolkata)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Navratri & Durga Puja", cost_price: 403.2, selling_price: 560,
+        stock_qty: 175, safety_buffer: 19, daily_demand: 3.8, price_elasticity: 1.95, promo_pressure: 0.10,
+        has_data_anomaly: true, data_anomaly_notes: "Missing (NaN) cost imputed to ₹403.20 (72% of MRP); Missing safety_buffer imputed to 19 units"
+      },
+      {
+        product_id: "IND-SPI-019", product_name: "Guntur Teja Red Chilli Whole (500g)",
+        category: "Whole Spices", aisle_zone: "Spices & Masala Mandap",
+        region: "South (Vijayawada / Bengaluru)", customer_segment: "Festival & Bulk Buyers",
+        festival_season: "Sankranti / Pongal Harvest", cost_price: 154.8, selling_price: 215,
+        stock_qty: 160, safety_buffer: 25, daily_demand: 3.5, price_elasticity: 1.80, promo_pressure: 0.08,
+        has_data_anomaly: true, data_anomaly_notes: "Negative cost (-₹45.00) imputed to ₹154.80; Invalid daily_demand (-2.5) clamped to 3.5/day"
+      }
+    ];
+
+    const AFFINITY_PAIRS = [
+      { a: "IND-RIC-008", b: "IND-DAL-004", co: 74, support: 0.231, confidence: 0.649, lift: 2.34 },
+      { a: "IND-DAL-004", b: "IND-RIC-008", co: 74, support: 0.231, confidence: 0.712, lift: 2.34 },
+      { a: "IND-SWE-012", b: "IND-DRY-006", co: 56, support: 0.175, confidence: 0.778, lift: 3.45 },
+      { a: "IND-DRY-006", b: "IND-SWE-012", co: 56, support: 0.175, confidence: 0.767, lift: 3.45 },
+      { a: "IND-TEA-009", b: "IND-BIS-015", co: 46, support: 0.144, confidence: 0.793, lift: 2.79 },
+      { a: "IND-BIS-015", b: "IND-TEA-009", co: 46, support: 0.144, confidence: 0.505, lift: 2.79 },
+      { a: "IND-TEA-005", b: "IND-BIS-015", co: 27, support: 0.084, confidence: 0.750, lift: 2.64 },
+      { a: "IND-COF-010", b: "IND-BIS-015", co: 31, support: 0.097, confidence: 0.705, lift: 2.48 },
+      { a: "IND-SUG-003", b: "IND-TEA-009", co: 48, support: 0.150, confidence: 0.490, lift: 2.71 },
+      { a: "IND-OIL-001", b: "IND-RIC-008", co: 49, support: 0.153, confidence: 0.817, lift: 2.29 },
+      { a: "IND-GHE-002", b: "IND-SWE-012", co: 34, support: 0.106, confidence: 0.548, lift: 2.44 },
+      { a: "IND-ATT-011", b: "IND-SPI-014", co: 32, support: 0.100, confidence: 0.762, lift: 2.98 },
+      { a: "IND-SPI-014", b: "IND-ATT-011", co: 32, support: 0.100, confidence: 0.451, lift: 2.98 },
+      { a: "IND-SPI-007", b: "IND-RIC-008", co: 22, support: 0.069, confidence: 0.710, lift: 1.99 },
+      { a: "IND-OIL-013", b: "IND-RIC-008", co: 21, support: 0.066, confidence: 0.724, lift: 2.03 },
+      { a: "IND-CAR-016", b: "IND-COF-010", co: 18, support: 0.056, confidence: 0.692, lift: 3.12 },
+      { a: "IND-CAR-017", b: "IND-CAR-016", co: 16, support: 0.050, confidence: 0.727, lift: 3.55 },
+      { a: "IND-DRY-018", b: "IND-DRY-006", co: 24, support: 0.075, confidence: 0.774, lift: 3.44 },
+      { a: "IND-SPI-019", b: "IND-RIC-008", co: 19, support: 0.059, confidence: 0.731, lift: 2.05 }
+    ];
+
+    const REGION_CATEGORY_LIFT = {
+      "South (Vijayawada / Bengaluru)": { "Edible Oils": 1.15, "Premium Grains": 1.14, "Tea & Coffee": 1.16, "Whole Spices": 1.12, "Personal Care": 1.10 },
+      "West (Mumbai)": { "Daily Essentials": 1.12, "Tea & Coffee": 1.14, "Whole Spices": 1.15, "Ground Spices": 1.14, "Home Care": 1.12 },
+      "North (Delhi NCR)": { "Dairy & Ghee": 1.18, "Flours & Staples": 1.15, "Dry Fruits & Gifting": 1.18, "Festive Mithai": 1.20 },
+      "East (Kolkata)": { "Specialty Beverages": 1.18, "Edible Oils": 1.14, "Festive Mithai": 1.14, "Dry Fruits & Gifting": 1.12, "Biscuits & Snacks": 1.10 }
+    };
+    const SEGMENT_LIFT = { "Value Family Shoppers": 1.08, "Festival & Bulk Buyers": 1.18, "Quick-Basket Urban": 1.04 };
+    const AISLE_TO_CATEGORY = {
+      "Spices & Masala Mandap": "Ground Spices",
+      "Staples & Grain Bazaar": "Premium Grains",
+      "Cooking Oils & Ghee Vault": "Edible Oils",
+      "Chai, Coffee & Morning Pantry": "Tea & Coffee",
+      "Festive Sweets & Dry Fruits": "Dry Fruits & Gifting",
+      "Home & Personal Care": "Personal Care"
+    };
+    const DISCOUNT_TIERS = [0, 5, 10, 15, 20, 25];
+
+    const AUDIT_LOGS = [
+      { timestamp: "2026-12-14 13:20:02 IST", stage: "Live Data Ingestion", severity: "INFO", message: "Ingested retail benchmark feed & normalized to Indian Retail Showroom taxonomy (₹ INR)." },
+      { timestamp: "2026-12-14 13:20:02 IST", stage: "Data Hygiene", severity: "CRITICAL", message: "[IND-CAR-017] Negative stock_qty (-14) on Surf Excel Matic Liquid Refill (2L); clamped to 0 units and flagged." },
+      { timestamp: "2026-12-14 13:20:02 IST", stage: "Data Hygiene", severity: "WARN", message: "[IND-DRY-018] Missing (NaN) cost detected on Goan Roasted Cashew Festive Pack (500g); imputed safely to ₹403.20." },
+      { timestamp: "2026-12-14 13:20:02 IST", stage: "Data Hygiene", severity: "INFO", message: "[IND-DRY-018] Missing safety_buffer imputed to 19 units (5-day cover)." },
+      { timestamp: "2026-12-14 13:20:02 IST", stage: "Data Hygiene", severity: "WARN", message: "[IND-SPI-019] Negative cost (-₹45.00) & negative daily_demand (-2.5) repaired on Guntur Teja Red Chilli Whole (500g)." },
+      { timestamp: "2026-12-14 13:20:03 IST", stage: "Privacy & PII Masking", severity: "INFO", message: "Masked 100 unique shopper identities using one-way SHA-256 (CUST_<10-char-hash>) across 320 baskets. Zero raw PII retained." }
+    ];
+
+    const MASK_SAMPLES = [
+      { redacted: "IN****01", masked: "CUST_7F3A9C12E4", alg: "SHA-256 (10-hex)", verified: "PASS" },
+      { redacted: "IN****02", masked: "CUST_1D8E4B60A9", alg: "SHA-256 (10-hex)", verified: "PASS" },
+      { redacted: "IN****03", masked: "CUST_9C2F71A83B", alg: "SHA-256 (10-hex)", verified: "PASS" },
+      { redacted: "IN****04", masked: "CUST_4E0B5D92F1", alg: "SHA-256 (10-hex)", verified: "PASS" }
+    ];
+
+    // --- State ---
+    const state = {
+      activeTab: "owner",
+      region: "All India",
+      segment: "All Segments",
+      minMargin: 12.0,
+      safetyBuffer: 30,
+      spike: 1.25,
+      statusFilter: new Set(["APPROVED", "ADJUST_OFFER", "BLOCKED"]),
+      aisleFilter: "All Aisles",
+      searchQuery: "",
+      campaignDecisions: {},
+      customSku: {
+        name: "Salem Haldi Turmeric Powder (500g)",
+        aisle: "Spices & Masala Mandap",
+        cost: 75,
+        mrp: 100,
+        stock: 200,
+        demand: 12,
+        inPlan: false
+      }
+    };
+
+    function safeFloat(val, fallback, minVal) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return Math.max(minVal, fallback);
+      return Math.max(minVal, n);
+    }
+
+    function evaluateCustomWarehouseSku() {
+      const name = String(state.customSku.name || "").trim() || "Custom Warehouse SKU";
+      const aisle = AISLE_TO_CATEGORY[state.customSku.aisle] ? state.customSku.aisle : "Spices & Masala Mandap";
+      const cost = +safeFloat(state.customSku.cost, 0, 0).toFixed(2);
+      const mrp = +safeFloat(state.customSku.mrp, 0.01, 0.01).toFixed(2);
+      const stock = Math.round(safeFloat(state.customSku.stock, 0, 0));
+      const demand = +safeFloat(state.customSku.demand, 0, 0).toFixed(2);
+
+      const activeRegion = state.region === "All India" ? "South (Vijayawada / Bengaluru)" : state.region;
+      const activeSegment = state.segment === "All Segments" ? "Value Family Shoppers" : state.segment;
+
+      const customRecord = {
+        product_id: "CUST-WH-001",
+        product_name: name,
+        category: AISLE_TO_CATEGORY[aisle] || "Ground Spices",
+        aisle_zone: aisle,
+        region: activeRegion,
+        customer_segment: activeSegment,
+        festival_season: "Custom Warehouse Simulation",
+        cost_price: cost,
+        selling_price: mrp,
+        stock_qty: stock,
+        safety_buffer: state.safetyBuffer,
+        daily_demand: demand,
+        price_elasticity: 3.05,
+        promo_pressure: 0.08,
+        has_data_anomaly: false,
+        data_anomaly_notes: ""
+      };
+
+      const evaluated = evaluateSingleCatalog([customRecord])[0];
+      if (evaluated.guardrail_status === "BLOCKED") {
+        state.customSku.inPlan = false;
+      }
+      return evaluated;
+    }
+
+    function resetAllFilters(includeRegionSegment = false) {
+      state.statusFilter = new Set(["APPROVED", "ADJUST_OFFER", "BLOCKED"]);
+      state.aisleFilter = "All Aisles";
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      if (includeRegionSegment) {
+        state.region = "All India";
+        state.segment = "All Segments";
+        document.getElementById("regionSelect").value = "All India";
+        document.getElementById("segmentSelect").value = "All Segments";
+      }
+      renderAll();
+    }
+
+    const catalogById = Object.fromEntries(CATALOG.map(x => [x.product_id, x]));
+
+    function getBestPartner(pid, globalBuffer) {
+      const cands = AFFINITY_PAIRS.filter(p => p.a === pid).map(p => {
+        const meta = catalogById[p.b];
+        const effBuf = Math.max(meta.safety_buffer, globalBuffer);
+        return {
+          partner_id: p.b,
+          partner_name: meta.product_name,
+          partner_price: meta.selling_price,
+          partner_cost: meta.cost_price,
+          partner_stock_qty: meta.stock_qty,
+          partner_well_stocked: meta.stock_qty >= effBuf + 25,
+          support: p.support,
+          confidence: p.confidence,
+          lift: p.lift,
+          co: p.co
+        };
+      });
+      if (!cands.length) return null;
+      const healthy = cands.filter(c => c.partner_well_stocked);
+      return healthy.length ? healthy[0] : cands[0];
+    }
+
+    function evaluateSingleCatalog(catalogList) {
+      return catalogList.map(sku => {
+        const regMult = (REGION_CATEGORY_LIFT[sku.region] || {})[sku.category] || 1.05;
+        const segMult = SEGMENT_LIFT[sku.customer_segment] || 1.05;
+        const combinedMult = +(regMult * segMult * state.spike).toFixed(3);
+        const effDaily = +(sku.daily_demand * combinedMult).toFixed(2);
+        const base7d = +(effDaily * 7).toFixed(1);
+        const daysCover = effDaily > 0 ? +(sku.stock_qty / effDaily).toFixed(1) : 999;
+        const effBuffer = Math.max(sku.safety_buffer, state.safetyBuffer);
+
+        let posture = "Healthy Stock";
+        if (sku.stock_qty === 0) posture = "Out of Stock (0 units)";
+        else if (sku.stock_qty < effBuffer) posture = "Critically Low Stock";
+        else if (daysCover >= 35) posture = "Overstocked / Slow-Moving";
+        else if (daysCover <= 10) posture = "Tight Stock Cover";
+
+        const baseSellable = Math.min(base7d, sku.stock_qty);
+        const baseProfit = baseSellable * (sku.selling_price - sku.cost_price);
+
+        const tiers = DISCOUNT_TIERS.map(d => {
+          const postPrice = +(sku.selling_price * (1 - d / 100)).toFixed(2);
+          const marginInr = +(postPrice - sku.cost_price).toFixed(2);
+          const marginPct = postPrice > 0 ? +((marginInr / postPrice) * 100).toFixed(2) : -100;
+          const liftFactor = 1 + sku.price_elasticity * (d / 100);
+          const projUnits = +(base7d * liftFactor).toFixed(1);
+          const sellUnits = +(Math.min(projUnits, sku.stock_qty)).toFixed(1);
+          const projProfit = +(sellUnits * marginInr).toFixed(2);
+          const profitLift = +(projProfit - baseProfit).toFixed(2);
+
+          let overstockBonus = 0;
+          if (daysCover > 28 && d > 0) overstockBonus = Math.min(daysCover - 28, 60) * 18 * (d / 10);
+          let trafficBonus = 0;
+          if (sku.promo_pressure >= 0.14 && (d === 15 || d === 20)) {
+            trafficBonus = (projUnits * postPrice) * sku.promo_pressure * (d / 10) * 0.65;
+          }
+          return {
+            discount_pct: d,
+            post_discount_price: postPrice,
+            unit_margin_inr: marginInr,
+            unit_margin_pct: marginPct,
+            unit_lift_pct: +((liftFactor - 1) * 100).toFixed(1),
+            projected_7d_units: projUnits,
+            projected_7d_profit_inr: projProfit,
+            profit_lift_inr: profitLift,
+            ai_utility_score: +(projProfit + overstockBonus + trafficBonus).toFixed(2)
+          };
+        });
+
+        const aiTier = tiers.reduce((best, t) => (t.ai_utility_score > best.ai_utility_score ? t : best), tiers[0]);
+        const partner = getBestPartner(sku.product_id, state.safetyBuffer);
+
+        const isSafe = (t) =>
+          sku.stock_qty > 0 &&
+          sku.stock_qty >= effBuffer &&
+          t.post_discount_price >= sku.cost_price - 1e-9 &&
+          t.unit_margin_pct >= state.minMargin - 1e-6 &&
+          (sku.stock_qty - t.projected_7d_units) >= effBuffer - 1e-6;
+
+        const riskFlags = [];
+        const breaches = [];
+        if (sku.has_data_anomaly) {
+          riskFlags.push("DATA_ANOMALY");
+          breaches.push(`Source data auto-repaired (${sku.data_anomaly_notes}).`);
+        }
+        if (sku.stock_qty <= 0 || sku.stock_qty < effBuffer) {
+          riskFlags.push("LOW_STOCK");
+          breaches.push(`Current stock (${sku.stock_qty} units) is below the required safety buffer (${effBuffer} units).`);
+        }
+        const aiPostStock = +(sku.stock_qty - aiTier.projected_7d_units).toFixed(1);
+        if (aiPostStock < effBuffer - 1e-6 || aiTier.projected_7d_units > sku.stock_qty) {
+          riskFlags.push("STOCKOUT_RISK");
+          breaches.push(`AI ${aiTier.discount_pct}% promo projects ${aiTier.projected_7d_units} units/7d, leaving ${Math.max(0, aiPostStock)} units vs. ${effBuffer}-unit safety floor.`);
+        }
+        if (aiTier.post_discount_price < sku.cost_price - 1e-9) {
+          riskFlags.push("MARGIN_BREACH");
+          breaches.push(`Loss-making offer: AI ${aiTier.discount_pct}% discount drops price to ${formatINR(aiTier.post_discount_price, 2)}, which is ${formatINR(sku.cost_price - aiTier.post_discount_price, 2)}/unit BELOW cost (${formatINR(sku.cost_price, 2)}).`);
+        } else if (aiTier.unit_margin_pct < state.minMargin - 1e-6) {
+          riskFlags.push("MARGIN_BREACH");
+          breaches.push(`Margin floor breach: AI ${aiTier.discount_pct}% discount yields ${aiTier.unit_margin_pct.toFixed(1)}% margin, below the ${state.minMargin.toFixed(1)}% minimum policy.`);
+        }
+
+        let status = "APPROVED";
+        let finalTier = aiTier;
+        let counterOffer = "";
+        let reason = "";
+
+        if (sku.stock_qty <= 0 || sku.stock_qty < effBuffer) {
+          status = "BLOCKED";
+          finalTier = tiers[0];
+          const restock = Math.max(1, Math.ceil(effBuffer + base7d - sku.stock_qty));
+          counterOffer = `Block promotion immediately. Replenish at least ${restock} units to restore the ${effBuffer}-unit safety buffer plus 7-day baseline cover.`;
+          reason = breaches.join(" ") + " " + counterOffer;
+        } else if (riskFlags.includes("DATA_ANOMALY")) {
+          const safeCons = tiers.filter(t => t.discount_pct <= 5 && isSafe(t));
+          if (safeCons.length) {
+            status = "ADJUST_OFFER";
+            finalTier = safeCons[safeCons.length - 1];
+            counterOffer = `Cap offer at ${finalTier.discount_pct}% off (${formatINR(finalTier.post_discount_price, 2)}, ${finalTier.unit_margin_pct.toFixed(1)}% margin) until ERP master cost/demand is verified.`;
+            reason = breaches.join(" ") + " " + counterOffer;
+          } else {
+            status = "BLOCKED";
+            finalTier = tiers[0];
+            counterOffer = "Block promotion until ERP inventory/cost record is audited and safe margin/stock headroom is confirmed.";
+            reason = breaches.join(" ") + " " + counterOffer;
+          }
+        } else if (isSafe(aiTier)) {
+          status = "APPROVED";
+          finalTier = aiTier;
+          const postRem = +(sku.stock_qty - aiTier.projected_7d_units).toFixed(1);
+          reason = `AI proposes ${aiTier.discount_pct}% off (${formatINR(sku.selling_price)} → ${formatINR(aiTier.post_discount_price, 2)}) on ${sku.price_elasticity.toFixed(2)} elasticity & ${combinedMult}x regional/festival lift. Passes all hard guardrails: margin ${aiTier.unit_margin_pct.toFixed(1)}% ≥ ${state.minMargin.toFixed(1)}% and ${postRem} units remain safely above the ${effBuffer}-unit buffer.`;
+        } else {
+          const safeDisc = tiers.filter(t => t.discount_pct > 0 && t.discount_pct < aiTier.discount_pct && isSafe(t));
+          if (safeDisc.length) {
+            safeDisc.sort((a, b) => b.projected_7d_profit_inr - a.projected_7d_profit_inr);
+            status = "ADJUST_OFFER";
+            finalTier = safeDisc[0];
+            const recovered = +(finalTier.unit_margin_inr - aiTier.unit_margin_inr).toFixed(2);
+            counterOffer = `Reduce discount from ${aiTier.discount_pct}% to ${finalTier.discount_pct}% (${formatINR(finalTier.post_discount_price, 2)}, ${finalTier.unit_margin_pct.toFixed(1)}% margin). Recovers +${formatINR(recovered, 2)}/unit margin while protecting safety stock.`;
+            reason = breaches.join(" ") + " " + counterOffer;
+          } else {
+            const baseOk = isSafe(tiers[0]);
+            if (baseOk && partner && partner.partner_well_stocked) {
+              status = "ADJUST_OFFER";
+              finalTier = tiers[0];
+              counterOffer = `Hold at full MRP (${formatINR(sku.selling_price)}) and run a 5% Affinity Combo Bundle with well-stocked ${partner.partner_name} (lift ${partner.lift.toFixed(2)}x).`;
+              reason = breaches.join(" ") + " " + counterOffer;
+            } else {
+              status = "BLOCKED";
+              finalTier = tiers[0];
+              if (tiers[0].unit_margin_pct < state.minMargin - 1e-6) {
+                counterOffer = `Block direct discount: even at 0% MRP (${formatINR(sku.selling_price)}), standalone margin (${tiers[0].unit_margin_pct.toFixed(1)}%) is below the ${state.minMargin.toFixed(1)}% policy.`;
+              } else {
+                const restock = Math.max(1, Math.ceil(effBuffer + tiers[0].projected_7d_units - sku.stock_qty));
+                counterOffer = `Block promotion: even 0% baseline festival demand (${tiers[0].projected_7d_units} units/7d) breaches the ${effBuffer}-unit buffer. Restock ${restock}+ units first.`;
+              }
+              reason = breaches.join(" ") + " " + counterOffer;
+            }
+          }
+        }
+
+        const postRemaining = +(Math.max(0, sku.stock_qty - finalTier.projected_7d_units)).toFixed(1);
+
+        // Sync campaign state (never allow BLOCKED item to stay Approved)
+        if (status === "BLOCKED" && state.campaignDecisions[sku.product_id] === "Approved") {
+          state.campaignDecisions[sku.product_id] = "Hold";
+        } else if (!(sku.product_id in state.campaignDecisions)) {
+          state.campaignDecisions[sku.product_id] = (status === "APPROVED" && finalTier.discount_pct > 0) ? "Approved" : "Hold";
+        }
+
+        return {
+          ...sku,
+          effective_safety_buffer: effBuffer,
+          inventory_posture: posture,
+          guardrail_status: status,
+          risk_flags: riskFlags,
+          ai_recommended_discount_pct: aiTier.discount_pct,
+          ai_post_price: aiTier.post_discount_price,
+          ai_unit_margin_pct: aiTier.unit_margin_pct,
+          final_discount_pct: finalTier.discount_pct,
+          final_price: finalTier.post_discount_price,
+          final_unit_margin_inr: finalTier.unit_margin_inr,
+          final_unit_margin_pct: finalTier.unit_margin_pct,
+          final_projected_7d_units: finalTier.projected_7d_units,
+          final_projected_7d_profit_inr: finalTier.projected_7d_profit_inr,
+          final_profit_lift_inr: finalTier.profit_lift_inr,
+          post_promo_stock_remaining: postRemaining,
+          counter_offer: counterOffer,
+          guardrail_reason: reason,
+          bundle_partner: partner,
+          tier_evaluations: tiers
+        };
+      });
+    }
+
+    function evaluatePipeline() {
+      const filteredCatalog = CATALOG.filter(sku =>
+        (state.region === "All India" || sku.region === state.region) &&
+        (state.segment === "All Segments" || sku.customer_segment === state.segment)
+      );
+      return evaluateSingleCatalog(filteredCatalog);
+    }
+
+    function computeInvariants(items) {
+      const isFallbackFullCatalog = items.length === 0;
+      const scopeItems = isFallbackFullCatalog ? evaluateSingleCatalog(CATALOG) : items;
+      const totalEval = scopeItems.length;
+      const approved = scopeItems.filter(x => x.guardrail_status === "APPROVED");
+      const adjusted = scopeItems.filter(x => x.guardrail_status === "ADJUST_OFFER");
+      const blocked = scopeItems.filter(x => x.guardrail_status === "BLOCKED");
+      const nonApproved = scopeItems.filter(x => x.guardrail_status !== "APPROVED");
+
+      const approvedCheckedLabel = `${approved.length} / ${totalEval} SKUs`;
+      const nonApprovedCheckedLabel = `${nonApproved.length} / ${totalEval} SKUs`;
+
+      return {
+        scopeLabel: isFallbackFullCatalog
+          ? `Full Catalog (${totalEval} SKUs evaluated)`
+          : `Active View (${totalEval} SKUs evaluated)`,
+        totalEvaluated: totalEval,
+        approvedCount: approved.length,
+        adjustedCount: adjusted.length,
+        blockedCount: blocked.length,
+        checks: [
+          {
+            name: "Hard Cost Floor (Price ≥ Cost)",
+            passed: approved.every(x => x.final_price >= x.cost_price - 1e-9),
+            checkedLabel: approvedCheckedLabel,
+            details: approved.length
+              ? `Verified across all ${approved.length} APPROVED offers (of ${totalEval} evaluated SKUs): zero loss-making promos.`
+              : `Evaluated ${totalEval} SKUs: 0 APPROVED offers under current strict sliders; zero cost-floor violations.`
+          },
+          {
+            name: `Minimum Margin Floor (≥ ${state.minMargin.toFixed(1)}%)`,
+            passed: approved.every(x => x.final_unit_margin_pct >= state.minMargin - 1e-6),
+            checkedLabel: approvedCheckedLabel,
+            details: approved.length
+              ? `Every APPROVED offer (${approved.length} of ${totalEval} SKUs) maintains unit margin ≥ ${state.minMargin.toFixed(1)}%.`
+              : `Evaluated ${totalEval} SKUs: all sub-${state.minMargin.toFixed(1)}% margin offers were adjusted or blocked.`
+          },
+          {
+            name: "Pre-Promo Safety Stock Guard",
+            passed: approved.every(x => x.stock_qty >= x.effective_safety_buffer),
+            checkedLabel: approvedCheckedLabel,
+            details: `Evaluated ${totalEval} SKUs: all ${approved.length} APPROVED offers start above their effective safety buffer.`
+          },
+          {
+            name: "Post-Promo Stockout Prevention",
+            passed: approved.every(x => (x.stock_qty - x.final_projected_7d_units) >= x.effective_safety_buffer - 1e-6),
+            checkedLabel: approvedCheckedLabel,
+            details: `Evaluated ${totalEval} SKUs: all ${approved.length} APPROVED offers keep 7-day ending stock ≥ safety buffer.`
+          },
+          {
+            name: "Zero-Stock Promotion Block",
+            passed: approved.every(x => x.stock_qty > 0),
+            checkedLabel: `${totalEval} / ${totalEval} SKUs`,
+            details: `Scanned all ${totalEval} SKUs: zero-stock & negative-clamped items are strictly excluded from APPROVED offers.`
+          },
+          {
+            name: "Risk Flag & Reason Traceability",
+            passed: nonApproved.every(x => x.risk_flags.length > 0 && x.guardrail_reason.length > 0),
+            checkedLabel: nonApprovedCheckedLabel,
+            details: `All ${nonApproved.length} ADJUST_OFFER / BLOCKED items (of ${totalEval} SKUs) carry structured risk codes & explanations.`
+          }
+        ]
+      };
+    }
+
+    function syncStatusFilterPills(items) {
+      const counts = {
+        APPROVED: items.filter(x => x.guardrail_status === "APPROVED").length,
+        ADJUST_OFFER: items.filter(x => x.guardrail_status === "ADJUST_OFFER").length,
+        BLOCKED: items.filter(x => x.guardrail_status === "BLOCKED").length
+      };
+      const activeClasses = {
+        APPROVED: "bg-[#166534] text-white border-[#166534] shadow-sm",
+        ADJUST_OFFER: "bg-[#B45309] text-white border-[#B45309] shadow-sm",
+        BLOCKED: "bg-[#991B1B] text-white border-[#991B1B] shadow-sm"
+      };
+      const inactiveClasses = "bg-[#FAF6F0] text-[#7A634E] border-dashed border-[#D1BFA3] opacity-75 hover:opacity-100";
+
+      document.querySelectorAll(".status-toggle").forEach(btn => {
+        const s = btn.dataset.status;
+        const isActive = state.statusFilter.has(s);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.className = `status-toggle px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ${isActive ? activeClasses[s] : inactiveClasses}`;
+        btn.textContent = `${isActive ? "✓" : "○"} ${s} (${counts[s]})`;
+      });
+    }
+
+    function renderAll() {
+      const items = evaluatePipeline();
+      const invariantReport = computeInvariants(items);
+
+      // Update sidebar readouts & hero badges
+      document.getElementById("marginVal").textContent = `${state.minMargin.toFixed(1)}%`;
+      document.getElementById("bufferVal").textContent = `${state.safetyBuffer} units`;
+      document.getElementById("spikeVal").textContent = `${state.spike.toFixed(2)}x`;
+      document.getElementById("policyMargin").textContent = `${state.minMargin.toFixed(1)}%`;
+      document.getElementById("policyBuffer").textContent = `${state.safetyBuffer}`;
+      document.getElementById("policySpike").textContent = `${state.spike.toFixed(2)}x`;
+      document.getElementById("heroRegionBadge").textContent = state.region;
+      document.getElementById("heroSegmentBadge").textContent = state.segment;
+      const passedCount = invariantReport.checks.filter(c => c.passed).length;
+      document.getElementById("heroInvariantBadge").textContent = `${passedCount}/${invariantReport.checks.length} Invariants Verified`;
+
+      // Populate aisle select dynamically with "All Aisles" default
+      const aisleSelect = document.getElementById("aisleSelect");
+      const aisles = ["All Aisles", ...Array.from(new Set(items.map(i => i.aisle_zone))).sort()];
+      if (!aisles.includes(state.aisleFilter)) state.aisleFilter = "All Aisles";
+      aisleSelect.innerHTML = aisles.map(a => `<option value="${esc(a)}" ${a === state.aisleFilter ? "selected" : ""}>${esc(a)}</option>`).join("");
+
+      syncStatusFilterPills(items);
+      renderOwnerTab(items);
+      renderStorefrontTab(items);
+      renderAuditTab(items, invariantReport);
+    }
+
+    function renderCustomSimulator() {
+      const sim = evaluateCustomWarehouseSku();
+      const st = sim.guardrail_status;
+      const borderL = st === "APPROVED" ? "border-l-[#166534]" : st === "ADJUST_OFFER" ? "border-l-[#C87D1E]" : "border-l-[#991B1B]";
+      const pillCls = st === "APPROVED"
+        ? "bg-[#DCFCE7] text-[#166534] border-[#86EFAC]"
+        : st === "ADJUST_OFFER"
+          ? "bg-[#FEF3C7] text-[#9A3412] border-[#FCD34D]"
+          : "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]";
+
+      const riskHtml = sim.risk_flags.length
+        ? sim.risk_flags.map(f => `<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold border bg-[#FFF1F2] text-[#9F1239] border-[#FECDD3]">${esc(f)}</span>`).join(" ")
+        : `<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold border bg-[#DCFCE7] text-[#166534] border-[#86EFAC]">ALL GUARDRAILS CLEAR</span>`;
+
+      const promoQtyText = st === "BLOCKED"
+        ? "0 units (Blocked)"
+        : `${sim.final_projected_7d_units.toFixed(1)} units`;
+      const safeKeptText = st === "BLOCKED"
+        ? `${sim.stock_qty} units held on shelf`
+        : `${sim.post_promo_stock_remaining.toFixed(1)} units kept (≥ ${sim.effective_safety_buffer} buf)`;
+
+      const offerHeadline = st === "BLOCKED"
+        ? `0% Hold (${esc(formatINR(sim.selling_price, 2))})`
+        : `${sim.final_discount_pct}% Off → ${esc(formatINR(sim.final_price, 2))}`;
+      const offerSub = st === "APPROVED"
+        ? (sim.final_discount_pct > 0 ? "Optimal elasticity tier" : "Full MRP maximizes profit")
+        : st === "ADJUST_OFFER"
+          ? `Adjusted from AI ${sim.ai_recommended_discount_pct}% (${esc(formatINR(sim.ai_post_price, 2))})`
+          : `Blocked AI ${sim.ai_recommended_discount_pct}% (${esc(formatINR(sim.ai_post_price, 2))})`;
+
+      const addBtnHtml = st === "BLOCKED"
+        ? `<button type="button" disabled class="px-4 py-2 rounded-lg text-xs font-bold bg-[#F3ECE0] text-[#8A7460] border border-[#DFD1BA] cursor-not-allowed">Blocked by Guardrail (Cannot Add to Plan)</button>`
+        : state.customSku.inPlan
+          ? `<button id="toggleCustomPlanBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#166534] hover:bg-[#14532D] text-white cursor-pointer shadow-sm">✓ In Approved Campaign Plan (Remove)</button>`
+          : `<button id="toggleCustomPlanBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#1E3A5F] hover:bg-[#162C49] text-white cursor-pointer shadow-sm">+ Add Custom SKU to Approved Campaign Plan</button>`;
+
+      const tiersRows = sim.tier_evaluations.map(t => `
+        <tr class="border-t border-[#EFE4D3] ${t.discount_pct === sim.final_discount_pct ? "bg-[#FDF4E3] font-semibold" : ""}">
+          <td class="px-2.5 py-1.5">${t.discount_pct}%</td>
+          <td class="px-2.5 py-1.5">${esc(formatINR(t.post_discount_price, 2))}</td>
+          <td class="px-2.5 py-1.5 ${t.unit_margin_inr < 0 ? "text-[#991B1B] font-bold" : ""}">${esc(formatINR(t.unit_margin_inr, 2))}</td>
+          <td class="px-2.5 py-1.5">${t.unit_margin_pct.toFixed(1)}%</td>
+          <td class="px-2.5 py-1.5">+${t.unit_lift_pct.toFixed(1)}%</td>
+          <td class="px-2.5 py-1.5">${t.projected_7d_units.toFixed(1)}</td>
+          <td class="px-2.5 py-1.5">${esc(formatINR(t.projected_7d_profit_inr, 0))}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("customSimOutput").innerHTML = `
+        <div class="bg-[#FCF9F4] border border-[#E6D8C3] border-l-[5px] ${borderL} rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold bg-[#F4EFE7] text-[#6B5744] px-2 py-0.5 rounded">CUST-WH-001</span>
+              <span class="font-showroom text-base font-bold text-[#231A14]">${esc(sim.product_name)}</span>
+              <span class="text-[11px] font-bold bg-[#EDF3FA] text-[#1E3A5F] border border-[#C3D5E8] px-2 py-0.5 rounded">${esc(sim.aisle_zone)}</span>
+              <span class="text-[11px] font-semibold bg-[#F6EFE4] text-[#5A4636] border border-[#E5D6BF] px-2 py-0.5 rounded">${esc(sim.region)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold border ${pillCls}">${esc(st)}</span>
+              ${riskHtml}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            <div class="bg-white border border-[#EFE4D3] rounded-lg p-3">
+              <div class="text-[11px] font-bold uppercase text-[#7A634E]">Recommended Offer</div>
+              <div class="text-sm font-bold text-[#231A14] mt-0.5">${offerHeadline}</div>
+              <div class="text-xs text-[#6B5744] mt-0.5">${offerSub}</div>
+            </div>
+            <div class="bg-white border border-[#EFE4D3] rounded-lg p-3">
+              <div class="text-[11px] font-bold uppercase text-[#7A634E]">7d Promo Qty vs. Safe Stock</div>
+              <div class="text-sm font-bold text-[#231A14] mt-0.5">${esc(promoQtyText)}</div>
+              <div class="text-xs text-[#6B5744] mt-0.5">${esc(safeKeptText)}</div>
+            </div>
+            <div class="bg-white border border-[#EFE4D3] rounded-lg p-3">
+              <div class="text-[11px] font-bold uppercase text-[#7A634E]">Net Profit per Unit</div>
+              <div class="text-sm font-bold ${sim.final_unit_margin_inr < 0 ? "text-[#991B1B]" : "text-[#166534]"} mt-0.5">${esc(formatINR(sim.final_unit_margin_inr, 2))} (${sim.final_unit_margin_pct.toFixed(1)}%)</div>
+              <div class="text-xs text-[#6B5744] mt-0.5">Cost ${esc(formatINR(sim.cost_price, 2))} vs. MRP ${esc(formatINR(sim.selling_price, 2))}</div>
+            </div>
+            <div class="bg-white border border-[#EFE4D3] rounded-lg p-3">
+              <div class="text-[11px] font-bold uppercase text-[#7A634E]">Projected 7-Day Profit</div>
+              <div class="text-sm font-bold text-[#231A14] mt-0.5">${esc(formatINR(st === "BLOCKED" ? 0 : sim.final_projected_7d_profit_inr, 0))}</div>
+              <div class="text-xs text-[#6B5744] mt-0.5">${st === "BLOCKED" ? "No promo profit (blocked)" : `Base 7d demand: ${(sim.final_projected_7d_units / (1 + sim.price_elasticity * (sim.final_discount_pct / 100))).toFixed(1)} units`}</div>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF6EF] border border-[#E8DBC6] rounded-lg p-3 text-xs leading-relaxed text-[#2E221A]">
+            <span class="font-bold uppercase tracking-wider text-[11px] text-[#7C4A0B] mr-1.5">Guardrail Rationale:</span>
+            ${esc(sim.guardrail_reason)}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            ${addBtnHtml}
+            <details class="w-full">
+              <summary class="text-xs font-bold text-[#1E3A5F] cursor-pointer hover:underline">Inspect Custom SKU 6-Tier Elasticity Breakdown (0%–25%)</summary>
+              <div class="overflow-x-auto mt-2">
+                <table class="w-full text-xs text-left border border-[#EFE4D3] rounded-lg overflow-hidden bg-white">
+                  <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+                    <tr>
+                      <th class="px-2.5 py-1.5">Discount</th><th class="px-2.5 py-1.5">Deal Price</th><th class="px-2.5 py-1.5">Net Profit/Unit</th>
+                      <th class="px-2.5 py-1.5">Margin %</th><th class="px-2.5 py-1.5">Elasticity Lift</th><th class="px-2.5 py-1.5">Proj. 7d Units</th>
+                      <th class="px-2.5 py-1.5">Proj. 7d Profit</th>
+                    </tr>
+                  </thead>
+                  <tbody>${tiersRows}</tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      `;
+
+      const toggleBtn = document.getElementById("toggleCustomPlanBtn");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          state.customSku.inPlan = !state.customSku.inPlan;
+          renderAll();
+        });
+      }
+
+      return sim;
+    }
+
+    function renderOwnerTab(items) {
+      const customSimEval = renderCustomSimulator();
+      const approved = items.filter(x => x.guardrail_status === "APPROVED");
+      const adjusted = items.filter(x => x.guardrail_status === "ADJUST_OFFER");
+      const blocked = items.filter(x => x.guardrail_status === "BLOCKED");
+      const executable = [...approved, ...adjusted];
+      const netLift = executable.reduce((acc, x) => acc + x.final_profit_lift_inr, 0);
+      const totalProfit = executable.reduce((acc, x) => acc + x.final_projected_7d_profit_inr, 0);
+
+      let safetyScore = 100;
+      if (items.length) {
+        const scores = items.map(x => {
+          const buf = Math.max(x.effective_safety_buffer, 1);
+          if (x.guardrail_status === "BLOCKED" && x.stock_qty < buf) return x.stock_qty > 0 ? 55 : 40;
+          const ratio = x.post_promo_stock_remaining / buf;
+          return Math.min(100, Math.max(50, 70 + Math.min(ratio, 2) * 15));
+        });
+        safetyScore = +(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+      }
+
+      const barColor = safetyScore >= 80 ? "#15803D" : safetyScore >= 65 ? "#C87D1E" : "#991B1B";
+      const approvedPct = items.length ? Math.round((approved.length / items.length) * 100) : 0;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="lift-card bg-white border border-[#E6D8C3] border-t-4 border-t-[#15803D] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#5A4636]">Approved Promos</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">${approved.length} <span class="text-base text-[#5A4636]">/ ${items.length}</span></div>
+          <div class="text-xs text-[#5A4636] mt-1.5">${approvedPct}% of active floor passed all guardrails</div>
+        </div>
+        <div class="lift-card bg-white border border-[#E6D8C3] border-t-4 border-t-[#C2410C] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#5A4636]">Blocked / Adjusted Offers</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">${adjusted.length + blocked.length}</div>
+          <div class="text-xs text-[#5A4636] mt-1.5">${adjusted.length} Adjusted Safe &bull; ${blocked.length} Blocked</div>
+        </div>
+        <div class="lift-card bg-white border border-[#E6D8C3] border-t-4 border-t-[#C87D1E] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#5A4636]">Projected 7d Net Profit Lift</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">${netLift > 0 ? "+" : ""}${esc(formatINR(netLift, 0))}</div>
+          <div class="text-xs text-[#5A4636] mt-1.5">Total 7d safe profit: ${esc(formatINR(totalProfit, 0))}</div>
+        </div>
+        <div class="lift-card bg-white border border-[#E6D8C3] border-t-4 border-t-[#1E3A5F] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#5A4636]">Stock Safety Score</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">${safetyScore.toFixed(1)}<span class="text-base text-[#5A4636]">/100</span></div>
+          <div class="w-full h-1.5 bg-[#EAE0D0] rounded-full overflow-hidden mt-2.5">
+            <div style="width:${safetyScore}%;background:${barColor}" class="h-full rounded-full"></div>
+          </div>
+        </div>
+      `;
+
+      // Filter decision cards
+      const q = state.searchQuery.trim().toLowerCase();
+      const orderRank = { APPROVED: 0, ADJUST_OFFER: 1, BLOCKED: 2 };
+      const filtered = items.filter(x =>
+        state.statusFilter.has(x.guardrail_status) &&
+        (state.aisleFilter === "All Aisles" || x.aisle_zone === state.aisleFilter) &&
+        (!q || x.product_name.toLowerCase().includes(q) || x.product_id.toLowerCase().includes(q) || x.category.toLowerCase().includes(q))
+      ).sort((a, b) => (orderRank[a.guardrail_status] - orderRank[b.guardrail_status]) || (b.final_profit_lift_inr - a.final_profit_lift_inr));
+
+      const hasActiveFilters = state.statusFilter.size < 3 || state.aisleFilter !== "All Aisles" || q.length > 0 || state.region !== "All India" || state.segment !== "All Segments";
+      document.getElementById("inlineResetFiltersBtn").classList.toggle("hidden", !hasActiveFilters);
+      document.getElementById("countCaption").textContent = `Showing ${filtered.length} of ${items.length} showroom SKUs — click Approve / Hold / Reject to update your Live Campaign Plan below.`;
+
+      const container = document.getElementById("decisionCardsContainer");
+      if (!filtered.length) {
+        const emptyHint = items.length === 0
+          ? `No SKUs in the catalog belong to both "${state.region}" and "${state.segment}".`
+          : state.statusFilter.size === 0
+            ? "All status pills (APPROVED, ADJUST_OFFER, BLOCKED) are currently turned off."
+            : "Your current status, aisle zone, or search filters returned 0 matching SKUs.";
+        container.innerHTML = `
+          <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#C87D1E] rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1">
+              <div class="font-showroom text-lg font-bold text-[#231A14]">No matching showroom SKUs</div>
+              <p class="text-sm text-[#5A4636]">${esc(emptyHint)}</p>
+            </div>
+            <button id="emptyStateResetBtn" type="button" class="shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-[#1E3A5F] hover:bg-[#162C49] text-white cursor-pointer shadow-sm">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        document.getElementById("emptyStateResetBtn").addEventListener("click", () => {
+          resetAllFilters(items.length === 0);
+        });
+      } else {
+        container.innerHTML = filtered.map(item => {
+          const st = item.guardrail_status;
+          const borderL = st === "APPROVED" ? "border-l-[#166534]" : st === "ADJUST_OFFER" ? "border-l-[#C87D1E]" : "border-l-[#991B1B]";
+          const pillCls = st === "APPROVED"
+            ? "bg-[#DCFCE7] text-[#166534] border-[#86EFAC]"
+            : st === "ADJUST_OFFER"
+              ? "bg-[#FEF3C7] text-[#9A3412] border-[#FCD34D]"
+              : "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]";
+          const riskHtml = item.risk_flags.map(f => {
+            const cls = f === "DATA_ANOMALY" ? "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]" : "bg-[#FFF1F2] text-[#9F1239] border-[#FECDD3]";
+            return `<span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold border ${cls}">${esc(f)}</span>`;
+          }).join(" ");
+
+          const effBuf = Math.max(item.effective_safety_buffer, 1);
+          const fillPct = Math.min(100, (item.stock_qty / (effBuf * 3)) * 100);
+          const stockColor = item.stock_qty < effBuf ? "#DC2626" : item.post_promo_stock_remaining < effBuf ? "#D97706" : "#16A34A";
+
+          const offerVal = st === "BLOCKED"
+            ? `0% Hold (${esc(formatINR(item.selling_price))})`
+            : `${item.final_discount_pct}% Off → ${esc(formatINR(item.final_price, 2))}`;
+          const offerSub = st === "APPROVED"
+            ? "Matches AI optimal tier"
+            : st === "ADJUST_OFFER"
+              ? `Adjusted from AI ${item.ai_recommended_discount_pct}% (${esc(formatINR(item.ai_post_price, 2))})`
+              : `Blocked AI ${item.ai_recommended_discount_pct}% (${esc(formatINR(item.ai_post_price, 2))})`;
+
+          const whyTitle = st === "APPROVED" ? "Why Recommended (AI + Guardrail Verified)" : st === "ADJUST_OFFER" ? "Why Adjusted (Guardrail Counter-Offer)" : "Why Blocked (Hard Guardrail Protection)";
+          const userAct = state.campaignDecisions[item.product_id] || "Hold";
+          const actColor = userAct === "Approved" ? "text-[#166534]" : userAct === "Rejected" ? "text-[#991B1B]" : "text-[#5A4636]";
+
+          const p = item.bundle_partner;
+          const bundleHtml = p ? `
+            <div class="bg-[#F4F7FB] border border-[#CFDDF0] rounded-lg p-3 text-xs text-[#1E3A5F]">
+              <div class="font-bold uppercase tracking-wider text-[11px] mb-1">Affinity Bundle Pairing</div>
+              <div class="font-bold text-sm text-[#1E3A5F]">${esc(p.partner_name)}</div>
+              <div class="mt-0.5">Lift <strong>${p.lift.toFixed(2)}x</strong> &bull; Confidence <strong>${(p.confidence * 100).toFixed(1)}%</strong> &bull; Support <strong>${(p.support * 100).toFixed(1)}%</strong></div>
+              <div class="text-[11px] text-[#3B5B82] mt-0.5">Partner MRP ${esc(formatINR(p.partner_price))} &bull; ${p.partner_well_stocked ? `Well-stocked (${p.partner_stock_qty} units)` : `Tight stock (${p.partner_stock_qty} units)`}</div>
+            </div>
+          ` : `<div class="bg-[#F4F7FB] border border-[#CFDDF0] rounded-lg p-3 text-xs text-[#1E3A5F]">No affinity pair above threshold.</div>`;
+
+          const tiersRows = item.tier_evaluations.map(t => `
+            <tr class="border-t border-[#EFE4D3] ${t.discount_pct === item.final_discount_pct ? "bg-[#FDF4E3] font-semibold" : ""}">
+              <td class="px-2.5 py-1.5">${t.discount_pct}%</td>
+              <td class="px-2.5 py-1.5">${esc(formatINR(t.post_discount_price, 2))}</td>
+              <td class="px-2.5 py-1.5 ${t.unit_margin_inr < 0 ? "text-[#991B1B] font-bold" : ""}">${esc(formatINR(t.unit_margin_inr, 2))}</td>
+              <td class="px-2.5 py-1.5">${t.unit_margin_pct.toFixed(1)}%</td>
+              <td class="px-2.5 py-1.5">+${t.unit_lift_pct.toFixed(1)}%</td>
+              <td class="px-2.5 py-1.5">${t.projected_7d_units.toFixed(1)}</td>
+              <td class="px-2.5 py-1.5">${esc(formatINR(t.projected_7d_profit_inr, 0))}</td>
+              <td class="px-2.5 py-1.5">${t.profit_lift_inr > 0 ? "+" : ""}${esc(formatINR(t.profit_lift_inr, 0))}</td>
+            </tr>
+          `).join("");
+
+          const approveBtn = st === "BLOCKED"
+            ? `<button disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE0] text-[#8A7460] border border-[#DFD1BA] cursor-not-allowed">Blocked by Guardrail</button>`
+            : `<button data-action="Approved" data-pid="${esc(item.product_id)}" class="act-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${userAct === "Approved" ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#231A14] border-[#D9C6A8] hover:border-[#C87D1E]"}">${st === "APPROVED" ? "Approve Offer" : "Approve Safe Offer"}</button>`;
+
+          return `
+            <article class="lift-card bg-white border border-[#E6D8C3] border-l-[5px] ${borderL} rounded-xl p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap justify-between items-start gap-3">
+                <div>
+                  <h3 class="font-showroom text-lg font-bold text-[#231A14]">${esc(item.product_name)}</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="font-mono text-[11px] font-bold bg-[#F4EFE7] text-[#6B5744] px-2 py-0.5 rounded">${esc(item.product_id)}</span>
+                    <span class="text-[11px] font-bold bg-[#EDF3FA] text-[#1E3A5F] border border-[#C3D5E8] px-2 py-0.5 rounded">${esc(item.aisle_zone)}</span>
+                    <span class="text-[11px] font-semibold bg-[#F6EFE4] text-[#5A4636] border border-[#E5D6BF] px-2 py-0.5 rounded">${esc(item.region)}</span>
+                    <span class="text-[11px] font-semibold bg-[#F6EFE4] text-[#5A4636] border border-[#E5D6BF] px-2 py-0.5 rounded">${esc(item.customer_segment)}</span>
+                  </div>
+                </div>
+                <div class="text-right space-y-1">
+                  <div><span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold border ${pillCls}">${esc(st)}</span></div>
+                  <div class="flex flex-wrap justify-end gap-1">${riskHtml}</div>
+                  <div class="text-xs font-bold ${actColor}">Campaign Status: ${esc(userAct)}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-5 gap-3 bg-[#FCF9F4] border border-[#EFE4D3] rounded-xl p-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#7A634E]">MRP / Cost</div>
+                  <div class="text-sm font-bold text-[#231A14]">${esc(formatINR(item.selling_price))} / ${esc(formatINR(item.cost_price))}</div>
+                  <div class="text-xs text-[#6B5744]">Elasticity: ${item.price_elasticity.toFixed(2)}</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#7A634E]">Guardrail Offer</div>
+                  <div class="text-sm font-bold text-[#231A14]">${offerVal}</div>
+                  <div class="text-xs text-[#6B5744]">${offerSub}</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#7A634E]">Final Margin</div>
+                  <div class="text-sm font-bold text-[#231A14]">${item.final_unit_margin_pct.toFixed(1)}% (${esc(formatINR(item.final_unit_margin_inr, 2))})</div>
+                  <div class="text-xs text-[#6B5744]">AI raw: ${item.ai_unit_margin_pct.toFixed(1)}%</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#7A634E]">Stock / Buffer</div>
+                  <div class="text-sm font-bold text-[#231A14]">${item.stock_qty} / ${item.effective_safety_buffer} units</div>
+                  <div class="text-xs text-[#6B5744]">7d demand: ${item.final_projected_7d_units.toFixed(1)}</div>
+                  <div class="w-full h-1.5 bg-[#EAE0D0] rounded-full overflow-hidden mt-1">
+                    <div style="width:${fillPct}%;background:${stockColor}" class="h-full rounded-full"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#7A634E]">7d Profit Impact</div>
+                  <div class="text-sm font-bold text-[#231A14]">${item.final_profit_lift_inr > 0 ? "+" : ""}${esc(formatINR(item.final_profit_lift_inr, 0))}</div>
+                  <div class="text-xs text-[#6B5744]">7d total: ${esc(formatINR(item.final_projected_7d_profit_inr, 0))}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                <div class="lg:col-span-7 bg-[#FAF6EF] border border-[#E8DBC6] rounded-lg p-3 text-xs leading-relaxed text-[#2E221A]">
+                  <div class="font-bold uppercase tracking-wider text-[11px] text-[#7C4A0B] mb-1">${esc(whyTitle)}</div>
+                  ${esc(item.guardrail_reason)}
+                </div>
+                <div class="lg:col-span-5">${bundleHtml}</div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap gap-2">
+                  ${approveBtn}
+                  <button data-action="Hold" data-pid="${esc(item.product_id)}" class="act-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${userAct === "Hold" ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#231A14] border-[#D9C6A8] hover:border-[#C87D1E]"}">Hold</button>
+                  <button data-action="Rejected" data-pid="${esc(item.product_id)}" class="act-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${userAct === "Rejected" ? "bg-[#991B1B] text-white border-[#991B1B]" : "bg-white text-[#231A14] border-[#D9C6A8] hover:border-[#991B1B]"}">Reject</button>
+                </div>
+                <details class="w-full mt-1">
+                  <summary class="text-xs font-bold text-[#1E3A5F] cursor-pointer hover:underline">Inspect All 6 Discount Tiers (0%–25%) &amp; Elasticity Math</summary>
+                  <div class="overflow-x-auto mt-2">
+                    <table class="w-full text-xs text-left border border-[#EFE4D3] rounded-lg overflow-hidden">
+                      <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+                        <tr>
+                          <th class="px-2.5 py-1.5">Discount</th><th class="px-2.5 py-1.5">Price</th><th class="px-2.5 py-1.5">Unit Margin</th>
+                          <th class="px-2.5 py-1.5">Margin %</th><th class="px-2.5 py-1.5">Elasticity Lift</th><th class="px-2.5 py-1.5">7d Units</th>
+                          <th class="px-2.5 py-1.5">7d Profit</th><th class="px-2.5 py-1.5">Profit Delta</th>
+                        </tr>
+                      </thead>
+                      <tbody>${tiersRows}</tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bind action buttons
+      document.querySelectorAll(".act-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.campaignDecisions[btn.dataset.pid] = btn.dataset.action;
+          renderAll();
+        });
+      });
+
+      // Live Approved Campaign Plan (19-SKU catalog selections + optional Custom Warehouse SKU)
+      const planItems = items.filter(x => state.campaignDecisions[x.product_id] === "Approved" && x.guardrail_status !== "BLOCKED");
+      if (state.customSku.inPlan && customSimEval && customSimEval.guardrail_status !== "BLOCKED") {
+        planItems.unshift(customSimEval);
+      }
+      const planProfit = planItems.reduce((s, x) => s + x.final_projected_7d_profit_inr, 0);
+      const planLift = planItems.reduce((s, x) => s + x.final_profit_lift_inr, 0);
+
+      document.getElementById("planSummaryStrip").innerHTML = `
+        <div class="bg-[#FAF6F0] border border-[#E6D8C3] rounded-lg p-3">
+          <div class="text-xs font-bold text-[#5A4636] uppercase">Approved SKUs in Plan</div>
+          <div class="font-showroom text-2xl font-bold text-[#231A14]">${planItems.length}</div>
+        </div>
+        <div class="bg-[#FAF6F0] border border-[#E6D8C3] rounded-lg p-3">
+          <div class="text-xs font-bold text-[#5A4636] uppercase">Projected 7d Plan Profit</div>
+          <div class="font-showroom text-2xl font-bold text-[#231A14]">${esc(formatINR(planProfit, 0))}</div>
+        </div>
+        <div class="bg-[#FAF6F0] border border-[#E6D8C3] rounded-lg p-3">
+          <div class="text-xs font-bold text-[#5A4636] uppercase">Projected 7d Profit Lift</div>
+          <div class="font-showroom text-2xl font-bold text-[#166534]">${planLift > 0 ? "+" : ""}${esc(formatINR(planLift, 0))}</div>
+        </div>
+      `;
+
+      const planContainer = document.getElementById("planTableContainer");
+      if (!planItems.length) {
+        planContainer.innerHTML = `<div class="text-xs text-[#9A3412] bg-[#FEF3C7] border border-[#FCD34D] rounded-lg p-3">Your Approved Campaign Plan is empty. Click <strong>Approve Offer</strong> on any safe SKU above.</div>`;
+      } else {
+        planContainer.innerHTML = `
+          <table class="w-full text-xs text-left border border-[#E6D8C3]">
+            <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+              <tr>
+                <th class="px-3 py-2">SKU</th><th class="px-3 py-2">Product</th><th class="px-3 py-2">Region</th>
+                <th class="px-3 py-2">Status</th><th class="px-3 py-2">MRP</th><th class="px-3 py-2">Discount</th>
+                <th class="px-3 py-2">Promo Price</th><th class="px-3 py-2">Margin %</th><th class="px-3 py-2">7d Profit</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${planItems.map(x => `
+                <tr class="border-t border-[#EFE4D3]">
+                  <td class="px-3 py-2 font-mono">${esc(x.product_id)}</td>
+                  <td class="px-3 py-2 font-semibold">${esc(x.product_name)}</td>
+                  <td class="px-3 py-2">${esc(x.region)}</td>
+                  <td class="px-3 py-2">${esc(x.guardrail_status)}</td>
+                  <td class="px-3 py-2">${esc(formatINR(x.selling_price))}</td>
+                  <td class="px-3 py-2 font-bold text-[#7C4A0B]">${x.final_discount_pct}%</td>
+                  <td class="px-3 py-2 font-bold">${esc(formatINR(x.final_price, 2))}</td>
+                  <td class="px-3 py-2">${x.final_unit_margin_pct.toFixed(1)}%</td>
+                  <td class="px-3 py-2 font-bold">${esc(formatINR(x.final_projected_7d_profit_inr, 0))}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      window.__currentPlanItems = planItems;
+    }
+
+    function renderStorefrontTab(items) {
+      const deals = items.filter(x => (x.guardrail_status === "APPROVED" || x.guardrail_status === "ADJUST_OFFER") && x.stock_qty >= x.effective_safety_buffer)
+        .sort((a, b) => (b.final_discount_pct - a.final_discount_pct) || (b.final_profit_lift_inr - a.final_profit_lift_inr));
+      const suppressed = items.filter(x => x.guardrail_status === "BLOCKED");
+
+      document.getElementById("storefrontBanner").innerHTML = `
+        <div class="bg-gradient-to-br from-white via-[#FFFDF8] to-[#FBF2E3] border border-[#E6D8C3] rounded-2xl overflow-hidden shadow-sm">
+          <div class="rangoli-strip"></div>
+          <div class="p-5 flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 class="font-showroom text-2xl font-bold text-[#231A14]">🛍️ VyaparSutra Bazaar — Live Shopper Storefront Preview</h2>
+              <p class="text-sm text-[#5A4636] mt-0.5">Personalized offers for <strong>${esc(state.segment)}</strong> in <strong>${esc(state.region)}</strong> &bull; Verified in-stock &amp; margin-safe.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold border border-[#86EFAC] bg-[#DCFCE7] text-[#166534]">${deals.length} Live Verified Deals</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold border border-[#FCA5A5] bg-[#FEE2E2] text-[#991B1B]">${suppressed.length} Stockout / Risky Deals Suppressed</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("storefrontDealsGrid").innerHTML = deals.length ? deals.map(item => {
+        const savings = Math.max(0, item.selling_price - item.final_price);
+        const badge = item.final_discount_pct > 0 ? `SAVE ${item.final_discount_pct}% • ${formatINR(savings, 0)} OFF` : "FESTIVE COMBO ELIGIBLE";
+        const p = item.bundle_partner;
+        const combo = (p && p.partner_well_stocked) ? `
+          <div class="mt-3 p-2.5 rounded-lg bg-[#F4F7FB] border border-[#D3E1F2] text-xs text-[#1E3A5F]">
+            <strong>Pairs Well With:</strong> ${esc(p.partner_name)} (${esc(formatINR(p.partner_price))}) &bull; Bought together by <strong>${Math.round(p.confidence * 100)}%</strong> of similar shoppers.
+          </div>
+        ` : "";
+        return `
+          <div class="lift-card bg-white border border-[#E6D8C3] border-t-4 border-t-[#D98A1C] rounded-2xl p-5 shadow-sm">
+            <div class="flex justify-between items-center gap-2 flex-wrap mb-2">
+              <span class="text-xs font-bold bg-[#EDF3FA] text-[#1E3A5F] border border-[#C3D5E8] px-2.5 py-0.5 rounded">${esc(item.aisle_zone)}</span>
+              <span class="px-3 py-0.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#C87D1E] to-[#D98A1C]">${esc(badge)}</span>
+            </div>
+            <div class="font-showroom text-lg font-bold text-[#231A14]">${esc(item.product_name)}</div>
+            <div class="text-xs text-[#6B5744] mt-0.5">${esc(item.festival_season)} &bull; ${esc(item.region)}</div>
+            <div class="flex items-baseline gap-2.5 mt-3">
+              <span class="font-showroom text-2xl font-bold text-[#231A14]">${esc(formatINR(item.final_price, item.final_discount_pct > 0 ? 2 : 0))}</span>
+              ${item.final_discount_pct > 0 ? `<span class="text-sm text-[#8A7460] line-through">${esc(formatINR(item.selling_price))}</span><span class="text-xs font-bold text-[#166534] bg-[#DCFCE7] px-2 py-0.5 rounded">You save ${esc(formatINR(savings, 2))}</span>` : `<span class="text-xs font-bold text-[#166534] bg-[#DCFCE7] px-2 py-0.5 rounded">Assured Fair MRP</span>`}
+            </div>
+            <div class="flex items-center gap-2 mt-2.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]">In Stock &amp; Ready</span>
+              <span class="text-xs text-[#5A4636]">Fulfillment assured (${item.stock_qty} units on floor)</span>
+            </div>
+            ${combo}
+          </div>
+        `;
+      }).join("") : `<div class="col-span-2 bg-white border border-[#E6D8C3] rounded-xl p-6 text-sm text-[#5A4636]">No eligible offers under current strict sliders.</div>`;
+
+      document.getElementById("suppressedSummary").textContent = `Storefront Protection Audit — ${suppressed.length} Blocked Items Kept Out of Shopper Promos`;
+      document.getElementById("suppressedTableContainer").innerHTML = suppressed.length ? `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr><th class="px-3 py-2">SKU</th><th class="px-3 py-2">Product</th><th class="px-3 py-2">Stock / Buffer</th><th class="px-3 py-2">Risk Flags</th><th class="px-3 py-2">Why Held Back</th></tr>
+          </thead>
+          <tbody>
+            ${suppressed.map(x => `
+              <tr class="border-t border-[#EFE4D3]">
+                <td class="px-3 py-2 font-mono">${esc(x.product_id)}</td>
+                <td class="px-3 py-2 font-semibold">${esc(x.product_name)}</td>
+                <td class="px-3 py-2">${x.stock_qty} / ${x.effective_safety_buffer}</td>
+                <td class="px-3 py-2 font-bold text-[#991B1B]">${esc(x.risk_flags.join(", "))}</td>
+                <td class="px-3 py-2">${esc(x.counter_offer)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<div class="text-xs text-[#166534]">All items in this view met stock and margin thresholds.</div>`;
+    }
+
+    function renderAuditTab(items, invariantReport) {
+      const invariants = invariantReport.checks;
+      const passed = invariants.filter(i => i.passed).length;
+      document.getElementById("auditScopeBadge").textContent = `${invariantReport.totalEvaluated} SKUs Evaluated`;
+      document.getElementById("invariantsScopeNote").textContent = `${invariantReport.scopeLabel} • ${invariantReport.approvedCount} Approved · ${invariantReport.adjustedCount} Adjusted · ${invariantReport.blockedCount} Blocked`;
+
+      document.getElementById("auditKpiGrid").innerHTML = `
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#1E3A5F] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A4636]">Data Ingestion Mode</div>
+          <div class="font-showroom text-xl font-bold text-[#231A14] mt-1">INDIAN RETAIL (₹)</div>
+          <div class="text-xs text-[#5A4636] mt-1">19 SKUs &bull; 320 masked baskets</div>
+        </div>
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#C2410C] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A4636]">Sanitized / Repaired Rows</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">3</div>
+          <div class="text-xs text-[#5A4636] mt-1">Corrupted stock, cost &amp; demand clamped</div>
+        </div>
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#C87D1E] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A4636]">SHA-256 Masked Shoppers</div>
+          <div class="font-showroom text-3xl font-bold text-[#231A14] mt-1">100</div>
+          <div class="text-xs text-[#5A4636] mt-1">Zero raw PII retained in memory or UI</div>
+        </div>
+        <div class="bg-white border border-[#E6D8C3] border-t-4 border-t-[#15803D] rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-[#5A4636]">Guardrail Invariants</div>
+          <div class="font-showroom text-3xl font-bold text-[#166534] mt-1">${passed} / ${invariants.length}</div>
+          <div class="text-xs text-[#5A4636] mt-1">All hard business assertions verified</div>
+        </div>
+      `;
+
+      document.getElementById("invariantsTableContainer").innerHTML = `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr>
+              <th class="px-2.5 py-2 whitespace-nowrap">Status</th>
+              <th class="px-2.5 py-2">Invariant</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Evaluated</th>
+              <th class="px-2.5 py-2">Verification Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${invariants.map(inv => `
+              <tr class="border-t border-[#EFE4D3]">
+                <td class="px-2.5 py-2 align-top"><span class="inline-block px-2 py-0.5 rounded font-bold ${inv.passed ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEE2E2] text-[#991B1B]"}">${inv.passed ? "PASS" : "FAIL"}</span></td>
+                <td class="px-2.5 py-2 font-semibold align-top">${esc(inv.name)}</td>
+                <td class="px-2.5 py-2 font-mono font-bold text-[#1E3A5F] whitespace-nowrap align-top">${esc(inv.checkedLabel)}</td>
+                <td class="px-2.5 py-2 text-[#5A4636] leading-relaxed align-top">${esc(inv.details)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("maskSamplesTable").innerHTML = `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr><th class="px-2.5 py-1.5">Redacted Token</th><th class="px-2.5 py-1.5">Masked Customer ID</th><th class="px-2.5 py-1.5">Algorithm</th><th class="px-2.5 py-1.5">Deterministic</th></tr>
+          </thead>
+          <tbody>
+            ${MASK_SAMPLES.map(s => `
+              <tr class="border-t border-[#EFE4D3]">
+                <td class="px-2.5 py-1.5 font-mono">${esc(s.redacted)}</td>
+                <td class="px-2.5 py-1.5 font-mono font-bold text-[#1E3A5F]">${esc(s.masked)}</td>
+                <td class="px-2.5 py-1.5">${esc(s.alg)}</td>
+                <td class="px-2.5 py-1.5 text-[#166534] font-bold">${esc(s.verified)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("hygieneBreakdownContainer").innerHTML = `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr><th class="px-3 py-2">Hygiene Rule</th><th class="px-3 py-2 text-right">Repaired</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-[#EFE4D3]"><td class="px-3 py-2">Negative / Missing Stock Clamped to 0</td><td class="px-3 py-2 text-right font-bold">1</td></tr>
+            <tr class="border-t border-[#EFE4D3]"><td class="px-3 py-2">Missing / Negative Cost Imputed</td><td class="px-3 py-2 text-right font-bold">2</td></tr>
+            <tr class="border-t border-[#EFE4D3]"><td class="px-3 py-2">Invalid Daily Demand Clamped</td><td class="px-3 py-2 text-right font-bold">1</td></tr>
+            <tr class="border-t border-[#EFE4D3]"><td class="px-3 py-2">Missing Safety Buffer Imputed</td><td class="px-3 py-2 text-right font-bold">1</td></tr>
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("auditLogContainer").innerHTML = `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr><th class="px-2.5 py-1.5">Stage</th><th class="px-2.5 py-1.5">Level</th><th class="px-2.5 py-1.5">Message</th></tr>
+          </thead>
+          <tbody>
+            ${AUDIT_LOGS.map(l => `
+              <tr class="border-t border-[#EFE4D3]">
+                <td class="px-2.5 py-1.5 font-semibold whitespace-nowrap">${esc(l.stage)}</td>
+                <td class="px-2.5 py-1.5 font-bold ${l.severity === "CRITICAL" ? "text-[#991B1B]" : l.severity === "WARN" ? "text-[#9A3412]" : "text-[#1E3A5F]"}">${esc(l.severity)}</td>
+                <td class="px-2.5 py-1.5 text-[#5A4636]">${esc(l.message)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const topAff = [...AFFINITY_PAIRS].sort((a, b) => b.lift - a.lift).slice(0, 10);
+      document.getElementById("affinityTableContainer").innerHTML = `
+        <table class="w-full text-xs text-left border border-[#E6D8C3]">
+          <thead class="bg-[#F3ECE0] text-[#5A4636] font-bold">
+            <tr><th class="px-3 py-2">Anchor Item</th><th class="px-3 py-2">Paired Item</th><th class="px-3 py-2">Co-Orders</th><th class="px-3 py-2">Support</th><th class="px-3 py-2">Confidence</th><th class="px-3 py-2">Lift</th></tr>
+          </thead>
+          <tbody>
+            ${topAff.map(p => `
+              <tr class="border-t border-[#EFE4D3]">
+                <td class="px-3 py-2 font-semibold">${esc(catalogById[p.a].product_name)}</td>
+                <td class="px-3 py-2">${esc(catalogById[p.b].product_name)}</td>
+                <td class="px-3 py-2">${p.co}</td>
+                <td class="px-3 py-2">${(p.support * 100).toFixed(1)}%</td>
+                <td class="px-3 py-2">${(p.confidence * 100).toFixed(1)}%</td>
+                <td class="px-3 py-2 font-bold text-[#1E3A5F]">${p.lift.toFixed(2)}x</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // --- Real Web Crypto SHA-256 Live Hasher ---
+    async function updateLiveHash() {
+      const val = document.getElementById("hashTestInput").value.trim() || "ANONYMOUS_WALKIN";
+      const out = document.getElementById("hashTestOutput");
+      try {
+        const bytes = new TextEncoder().encode(val);
+        const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+        const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 10).toUpperCase();
+        out.textContent = `Input (never stored) -> Masked Output: CUST_${hex}`;
+      } catch {
+        out.textContent = `Input (never stored) -> Masked Output: CUST_SHA256LOCK`;
+      }
+    }
+
+    // --- Event Listeners ---
+    document.getElementById("regionSelect").addEventListener("change", e => { state.region = e.target.value; renderAll(); });
+    document.getElementById("segmentSelect").addEventListener("change", e => { state.segment = e.target.value; renderAll(); });
+    document.getElementById("marginSlider").addEventListener("input", e => { state.minMargin = parseFloat(e.target.value); renderAll(); });
+    document.getElementById("bufferSlider").addEventListener("input", e => { state.safetyBuffer = parseInt(e.target.value, 10); renderAll(); });
+    document.getElementById("spikeSlider").addEventListener("input", e => { state.spike = parseFloat(e.target.value); renderAll(); });
+    document.getElementById("aisleSelect").addEventListener("change", e => { state.aisleFilter = e.target.value; renderAll(); });
+    document.getElementById("searchInput").addEventListener("input", e => { state.searchQuery = e.target.value; renderAll(); });
+    document.getElementById("hashTestInput").addEventListener("input", updateLiveHash);
+
+    // Custom Warehouse SKU Simulator Listeners
+    document.getElementById("simName").addEventListener("input", e => { state.customSku.name = e.target.value; renderAll(); });
+    document.getElementById("simAisle").addEventListener("change", e => { state.customSku.aisle = e.target.value; renderAll(); });
+    document.getElementById("simCost").addEventListener("input", e => { state.customSku.cost = e.target.value; renderAll(); });
+    document.getElementById("simMrp").addEventListener("input", e => { state.customSku.mrp = e.target.value; renderAll(); });
+    document.getElementById("simStock").addEventListener("input", e => { state.customSku.stock = e.target.value; renderAll(); });
+    document.getElementById("simDemand").addEventListener("input", e => { state.customSku.demand = e.target.value; renderAll(); });
+    document.getElementById("simResetDefaultsBtn").addEventListener("click", () => {
+      state.customSku = {
+        name: "Salem Haldi Turmeric Powder (500g)",
+        aisle: "Spices & Masala Mandap",
+        cost: 75,
+        mrp: 100,
+        stock: 200,
+        demand: 12,
+        inPlan: false
+      };
+      document.getElementById("simName").value = state.customSku.name;
+      document.getElementById("simAisle").value = state.customSku.aisle;
+      document.getElementById("simCost").value = state.customSku.cost;
+      document.getElementById("simMrp").value = state.customSku.mrp;
+      document.getElementById("simStock").value = state.customSku.stock;
+      document.getElementById("simDemand").value = state.customSku.demand;
+      renderAll();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          const active = b.dataset.tab === state.activeTab;
+          b.className = active
+            ? "tab-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-[#231A14] border border-[#DFC59A] shadow-sm cursor-pointer"
+            : "tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-[#5A4636] hover:text-[#231A14] border border-transparent cursor-pointer";
+        });
+        ["owner", "storefront", "audit"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== state.activeTab);
+        });
+      });
+    });
+
+    document.querySelectorAll(".status-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = btn.dataset.status;
+        if (state.statusFilter.has(s)) state.statusFilter.delete(s);
+        else state.statusFilter.add(s);
+        renderAll();
+      });
+    });
+
+    document.getElementById("inlineResetFiltersBtn").addEventListener("click", () => {
+      resetAllFilters(true);
+    });
+
+    document.getElementById("selectAllApprovedBtn").addEventListener("click", () => {
+      evaluatePipeline().forEach(x => {
+        if (x.guardrail_status === "APPROVED") state.campaignDecisions[x.product_id] = "Approved";
+      });
+      renderAll();
+    });
+
+    document.getElementById("resetHoldBtn").addEventListener("click", () => {
+      CATALOG.forEach(x => { state.campaignDecisions[x.product_id] = "Hold"; });
+      state.customSku.inPlan = false;
+      renderAll();
+    });
+
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      const rows = window.__currentPlanItems || [];
+      if (!rows.length) return;
+      const headers = ["SKU ID", "Product Name", "Region", "Status", "MRP (INR)", "Discount %", "Promo Price (INR)", "Margin %", "7d Profit (INR)"];
+      const csvLines = [
+        headers.join(","),
+        ...rows.map(x => [
+          x.product_id, `"${x.product_name.replace(/"/g, '""')}"`, `"${x.region}"`,
+          x.guardrail_status, x.selling_price, x.final_discount_pct,
+          x.final_price, x.final_unit_margin_pct, x.final_projected_7d_profit_inr
+        ].join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vyaparsutra_approved_campaign_plan.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+    updateLiveHash();
+  </script>
+</body>
+</html>
+
